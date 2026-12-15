@@ -10,15 +10,6 @@ SMILES and Molfile I/O, 2D layout) is original and written from scratch. It cont
     node src/testwedge.js  # wedge/hash bond tests
     npm run dist       # build an installer for your OS (electron-builder)
 
-## Project pages (website)
-The project pages are a small website of their own in `app/`, beside the editor and separate from it:
-
-    npm run build        # copies the pages into app/dist, app/out and app/build
-    cd app && npm start  # serves the built site at http://127.0.0.1:4173/
-
-Craft Anything builds and checks that folder, so it keeps its own package.json without Electron. The
-editor above is unaffected by it.
-
 ## Open Babel (optional, recommended)
 Install Open Babel 3.x separately (openbabel.org, `brew install open-babel`, `apt install openbabel`, or the Windows installer).
 The app finds `obabel` on your PATH automatically; otherwise use **Set path** in the Open Babel panel.

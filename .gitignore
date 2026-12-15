@@ -2,3 +2,18 @@ node_modules/
 dist/
 *.log
 .DS_Store
+build/
+out/
+
+# Art Craft / Craft Anything builder output (kept locally, not part of the editor)
+app/
+craft.json
+feed.json
+usage.json
+agent-session.jsonl
+build-activity.log
+inbox/
+capture/
+checks/
+investigation.cany/
+.claude/
