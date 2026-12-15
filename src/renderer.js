@@ -332,7 +332,7 @@
   /* ---------- commands ---------- */
   function parseAny(name, text) {
     const t = text.trim();
-    if (/^M {2}END|V2000/m.test(t) && t.split('\n').length > 3) return { mol: C.parseMolfile(t), layout: false };
+    if (/^M {2}END|V2000/m.test(t) && t.split('\n').length > 3) return { mol: C.parseMolfile(text), layout: false };
     return { mol: C.parseSmiles(t.split('\n')[0]), layout: true };
   }
   function importText(name, text) {
