@@ -50,7 +50,7 @@
         const small = adj[i].some(([k]) => k === j) || adj[i].some(([k]) => k !== c && adj[j].some(([m]) => m === k));
         const u = sub(A[i], A[c]), v = sub(A[j], A[c]), cs = dot(u, v) / (len(u) * len(v) || 1);
         const ang = Math.acos(Math.max(-1, Math.min(1, cs))) * 180 / Math.PI;
-        if (ang < 70) add('error', 'Angle ' + lab(i) + '\u2013' + lab(c) + '\u2013' + lab(j) + ' is only ' + ang.toFixed(0) + '\u00b0.', [i, c, j]);
+        if (ang < 70 && !(small && ang >= 50)) add('error', 'Angle ' + lab(i) + '\u2013' + lab(c) + '\u2013' + lab(j) + ' is only ' + ang.toFixed(0) + '\u00b0.', [i, c, j]);
         else if (!small && Math.abs(ang - ideal) > 45) add('error', 'Angle ' + lab(i) + '\u2013' + lab(c) + '\u2013' + lab(j) + ' is ' + ang.toFixed(0) + '\u00b0 (expected about ' + ideal + '\u00b0).', [i, c, j]);
         else if (!small && Math.abs(ang - ideal) > 25 && !(A[c].el === 'S' || A[c].el === 'P')) add('warn', 'Angle ' + lab(i) + '\u2013' + lab(c) + '\u2013' + lab(j) + ' is ' + ang.toFixed(0) + '\u00b0 (expected about ' + ideal + '\u00b0).', [i, c, j]);
       }

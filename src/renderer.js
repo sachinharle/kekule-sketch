@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const C = window.Chem, L = 1.5, $ = (id) => document.getElementById(id);
+  const WB = window.WedgeBonds;
   const cv = $('cv'), ctx = cv.getContext('2d');
   let mol = C.newMol(), view = { s: 27, ox: 300, oy: 300 };
   let tool = { type: 'bond', order: 1, el: 'C', n: 6, arom: false };
@@ -24,6 +25,8 @@
      { id: 'b1', title: 'Single bond (1)', html: svg('<path d="M3 14L17 4"/>'), set: { type: 'bond', order: 1, el: 'C' } },
      { id: 'b2', title: 'Double bond (2)', html: svg('<path d="M3 11.5L15.5 3M4.5 15L17 6.5"/>'), set: { type: 'bond', order: 2, el: 'C' } },
      { id: 'b3', title: 'Triple bond (3)', html: svg('<path d="M3 10L14 2.5M3.5 13.5L16 5M5 17L17.5 8.5"/>'), set: { type: 'bond', order: 3, el: 'C' } },
+     { id: 'bw', title: 'Wedge bond (click a single bond)', html: svg('<path d="M3 15L18.2 6.6L15.8 3.4Z" fill="currentColor" stroke="none"/>'), set: { type: 'bond', order: 1, el: 'C', stereo: 'wedge' } },
+     { id: 'bh', title: 'Hashed bond (click a single bond)', html: svg('<path d="M6.6 11.2L7.8 12.8M9.1 8.8L10.9 11.2M11.6 6.4L14 9.6M14.2 4L17 8"/>'), set: { type: 'bond', order: 1, el: 'C', stereo: 'hash' } },
      { id: 'chp', title: 'Increase charge (+)', html: '+', set: { type: 'charge', d: 1 } },
      { id: 'chm', title: 'Decrease charge (-)', html: '\u2212', set: { type: 'charge', d: -1 } }],
     ['C', 'N', 'O', 'S', 'P', 'F', 'Cl', 'Br', 'I', 'H'].map((e) => ({ id: 'el' + e, title: 'Atom ' + e, html: e, set: { type: 'atom', el: e, order: 1 } })),
@@ -76,7 +79,7 @@
   }
   function removeAtom(i) {
     mol.atoms.splice(i, 1);
-    mol.bonds = mol.bonds.filter((b) => b.a !== i && b.b !== i).map((b) => ({ a: b.a > i ? b.a - 1 : b.a, b: b.b > i ? b.b - 1 : b.b, order: b.order }));
+    mol.bonds = mol.bonds.filter((b) => b.a !== i && b.b !== i).map((b) => ({ a: b.a > i ? b.a - 1 : b.a, b: b.b > i ? b.b - 1 : b.b, order: b.order, stereo: b.stereo }));
   }
   function freeDir(i) {
     const a = mol.atoms[i], angs = [];
@@ -145,6 +148,16 @@
       p = cut(p, lab[b.a], 1); q = cut(q, lab[b.b], -1);
       const gcol = interactive && hover && hover.bond === bi ? '#0e7a86' : '#17202b'; g.strokeStyle = gcol;
       const offs = b.order === 2 ? [-2.6, 2.6] : b.order === 3 ? [-3.8, 0, 3.8] : [0];
+      if (b.stereo === 'wedge' || b.stereo === 'hash') {
+        g.fillStyle = gcol; g.strokeStyle = gcol;
+        if (b.stereo === 'wedge') {
+          const P = WB.wedgePolygon(p, q, 5);
+          g.beginPath(); g.moveTo(P[0].x, P[0].y); g.lineTo(P[1].x, P[1].y); g.lineTo(P[2].x, P[2].y); g.closePath(); g.fill();
+        } else {
+          for (const s of WB.hashSegments(p, q, { halfWidth: 5, segments: 5 })) { g.beginPath(); g.moveTo(s.x1, s.y1); g.lineTo(s.x2, s.y2); g.stroke(); }
+        }
+        return;
+      }
       for (const o of offs) { g.beginPath(); g.moveTo(p.x + nx * o, p.y + ny * o); g.lineTo(q.x + nx * o, q.y + ny * o); g.stroke(); }
     });
     mol.atoms.forEach((a, i) => {
@@ -271,7 +284,11 @@
         } else if (tool.type === 'atom') { mol.atoms[d.atom].el = el; delete mol.atoms[d.atom].h; }
         else { const th = freeDir(d.atom), a = mol.atoms[d.atom], q = { x: a.x + L * Math.cos(th), y: a.y + L * Math.sin(th) }, ex = atomNear(q.x, q.y, 0.4); addBond(d.atom, ex >= 0 ? ex : addAtom(el, q.x, q.y), order); }
       } else if (d.bond !== null && !d.moved) {
-        const b = mol.bonds[d.bond]; b.order = tool.type === 'atom' ? b.order : (b.order === tool.order ? (b.order % 3) + 1 : tool.order);
+        const b = mol.bonds[d.bond];
+        if (tool.stereo) {
+          if (b.stereo === tool.stereo) mol.bonds[d.bond] = WB.flipStereo(b);
+          else { const r = WB.convertToStereo(b, tool.stereo); if (r.ok) mol.bonds[d.bond] = r.bond; else $('hint').textContent = r.reason; }
+        } else b.order = tool.type === 'atom' ? b.order : (b.order === tool.order ? (b.order % 3) + 1 : tool.order);
       } else if (d.moved) {
         const s = toM(d.sx, d.sy), a0 = addAtom(el, s.x, s.y), q = snapNew(a0, p.x, p.y), ex = atomNear(q.x, q.y, 0.4);
         addBond(a0, ex >= 0 ? ex : addAtom(el, q.x, q.y), order);
@@ -300,7 +317,12 @@
       if (k === 'delete' || k === 'backspace') { removeAtom(hover.atom); hover = null; commit(); return; }
     }
     if (hover && hover.bond !== undefined) {
-      if ('123'.includes(k) && k.length === 1) { mol.bonds[hover.bond].order = +k; commit(); return; }
+      if (k === 'w') {
+        const r = WB.convertToWedge(mol.bonds[hover.bond]);
+        if (r.ok) { mol.bonds[hover.bond] = r.bond; commit(); } else { $('hint').textContent = r.reason; }
+        return;
+      }
+      if ('123'.includes(k) && k.length === 1) { mol.bonds[hover.bond] = Object.assign({}, mol.bonds[hover.bond], { order: +k, stereo: 'none' }); commit(); return; }
       if (k === 'delete' || k === 'backspace') { mol.bonds.splice(hover.bond, 1); hover = null; commit(); return; }
     }
     if (k === 'm') selectTool(findTool('move')); else if (k === 'e') selectTool(findTool('erase'));
@@ -310,7 +332,7 @@
   /* ---------- commands ---------- */
   function parseAny(name, text) {
     const t = text.trim();
-    if (/^M {2}END|V2000/m.test(t) && t.split('\n').length > 3) return { mol: C.parseMolfile(t), layout: false };
+    if (/^M {2}END|V2000/m.test(t) && t.split('\n').length > 3) return { mol: C.parseMolfile(text), layout: false };
     return { mol: C.parseSmiles(t.split('\n')[0]), layout: true };
   }
   function importText(name, text) {

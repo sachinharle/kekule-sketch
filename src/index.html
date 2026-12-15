@@ -65,7 +65,7 @@
   </div>
   <div id="tools" role="toolbar" aria-label="Drawing tools"></div>
   <div id="stage"><canvas id="cv"></canvas>
-    <div id="hint">Pick a tool, then click or drag on the canvas.<br>Hover an atom and press C, N, O, S, P, F, L (Cl), B (Br), I to change it. Press 1, 2 or 3 over a bond to set its order.</div></div>
+    <div id="hint">Pick a tool, then click or drag on the canvas.<br>Hover an atom and press C, N, O, S, P, F, L (Cl), B (Br), I to change it. Press 1, 2 or 3 over a bond to set its order, or W to make a single bond a wedge.</div></div>
   <aside id="side">
     <section><h2>Molecular formula</h2><div id="formula">-</div></section>
     <section><div class="row"><span>Molecular weight</span><span id="mw">-</span></div><div class="row"><span>Atoms / bonds</span><span id="counts">-</span></div><div class="row"><span>Net charge</span><span id="charge">-</span></div></section>
@@ -84,6 +84,7 @@
   <div id="status">Ready</div>
   <script src="chem.js"></script>
   <script src="chem3d.js"></script>
+  <script src="wedgeBonds.js"></script>
   <script src="renderer.js"></script>
 </body>
 </html>

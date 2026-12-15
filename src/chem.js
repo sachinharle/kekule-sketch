@@ -206,7 +206,7 @@
     L.push(pad(mol.atoms.length, 3) + pad(mol.bonds.length, 3) + '  0  0  0  0  0  0  0  0999 V2000');
     for (const a of mol.atoms)
       L.push(a.x.toFixed(4).padStart(10) + (-a.y).toFixed(4).padStart(10) + (a.z || 0).toFixed(4).padStart(10) + ' ' + a.el.padEnd(3) + ' 0  0  0  0  0  0  0  0  0  0  0  0');
-    for (const b of mol.bonds) L.push(pad(b.a + 1, 3) + pad(b.b + 1, 3) + pad(b.order, 3) + '  0');
+    for (const b of mol.bonds) L.push(pad(b.a + 1, 3) + pad(b.b + 1, 3) + pad(b.order, 3) + '  ' + (b.stereo === 'wedge' ? '1' : b.stereo === 'hash' ? '6' : '0'));
     const ch = mol.atoms.map((a, i) => [i + 1, a.charge || 0]).filter((c) => c[1]);
     for (let k = 0; k < ch.length; k += 8)
       L.push('M  CHG' + pad(Math.min(8, ch.length - k), 3) + ch.slice(k, k + 8).map((c) => pad(c[0], 4) + pad(c[1], 4)).join(''));
@@ -229,7 +229,7 @@
     for (let k = 0; k < nb; k++) {
       const l = lines[4 + na + k] || '';
       const t = parseInt(l.substr(6, 3), 10);
-      mol.bonds.push({ a: parseInt(l.substr(0, 3), 10) - 1, b: parseInt(l.substr(3, 3), 10) - 1, order: t === 4 ? 1.5 : Math.min(3, t) || 1 });
+      mol.bonds.push({ a: parseInt(l.substr(0, 3), 10) - 1, b: parseInt(l.substr(3, 3), 10) - 1, order: t === 4 ? 1.5 : Math.min(3, t) || 1, stereo: ({ 1: 'wedge', 6: 'hash' })[parseInt(l.substr(9, 3), 10)] || 'none' });
     }
     for (const l of lines.slice(4 + na + nb)) {
       if (l.startsWith('M  CHG')) {
@@ -275,7 +275,7 @@
     if (!kill.size) return 0;
     const map = []; let k = 0; mol.atoms.forEach((_, i) => { map[i] = kill.has(i) ? -1 : k++; });
     mol.atoms = mol.atoms.filter((_, i) => !kill.has(i));
-    mol.bonds = mol.bonds.filter((b) => map[b.a] >= 0 && map[b.b] >= 0).map((b) => ({ a: map[b.a], b: map[b.b], order: b.order }));
+    mol.bonds = mol.bonds.filter((b) => map[b.a] >= 0 && map[b.b] >= 0).map((b) => ({ a: map[b.a], b: map[b.b], order: b.order, stereo: b.stereo }));
     return kill.size;
   }
 
