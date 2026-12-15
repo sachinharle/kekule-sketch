@@ -7,7 +7,17 @@ SMILES and Molfile I/O, 2D layout) is original and written from scratch. It cont
     npm install
     npm start          # launch the app
     npm test           # core, 3D check and Open Babel plumbing tests (no Electron or Open Babel needed)
+    node src/testwedge.js  # wedge/hash bond tests
     npm run dist       # build an installer for your OS (electron-builder)
+
+## Project pages (website)
+The project pages are a small website of their own in `app/`, beside the editor and separate from it:
+
+    npm run build        # copies the pages into app/dist, app/out and app/build
+    cd app && npm start  # serves the built site at http://127.0.0.1:4173/
+
+Craft Anything builds and checks that folder, so it keeps its own package.json without Electron. The
+editor above is unaffected by it.
 
 ## Open Babel (optional, recommended)
 Install Open Babel 3.x separately (openbabel.org, `brew install open-babel`, `apt install openbabel`, or the Windows installer).
@@ -29,16 +39,35 @@ With Open Babel you get:
   Open Babel does not do this check; it is this app's own code and uses rule-of-thumb thresholds, not a force-field validation.
 
 ## Features
-- Canvas: single/double/triple bonds, atoms (C N O S P F Cl Br I H), rings (3-7, benzene), charges, eraser, move, pan, zoom
+- Canvas: single/double/triple bonds, wedge and hashed stereo bonds, atoms (C N O S P F Cl Br I H), rings (3-7, benzene), charges, eraser, move, pan, zoom
 - Live formula, molecular weight, net charge, valence warnings (red circle)
-- SMILES and Molfile (V2000) import/export, with aromatic SMILES kekulized on load
+- SMILES and Molfile (V2000) import/export, with aromatic SMILES kekulized on load; wedge/hash stereo flags are kept in Molfiles
 - Clean up 2D layout, fit to window, undo/redo, PNG export
+
+## Wedge and hashed bonds
+- Pick the **Wedge** or **Hashed** tool and click a single bond to convert it. Double and triple bonds are refused.
+- Clicking a bond that already has that style flips it (inward wedge): the narrow end, the stereocentre, moves to the other atom.
+- Choosing a different stereo tool switches a wedge to a hash and back; setting the order with 1/2/3 clears the stereo flag.
+- Stereo flags survive atom removal and Molfile save/load (V2000 bond stereo 1 = wedge, 6 = hash).
+- The wedge rules live in `src/wedgeBonds.js` as pure functions, so they are tested under plain Node.
 
 ## Shortcuts
 Hover an atom: C N O S P F, L=Cl, B=Br, I, H set the element; + / - change the charge; Delete removes it.
-Hover a bond: 1 / 2 / 3 set the order; Delete removes it.
+Hover a bond: 1 / 2 / 3 set the order; W makes a single bond a wedge; Delete removes it.
 Ctrl/Cmd+Z undo, Ctrl/Cmd+Shift+Z redo, Ctrl/Cmd+L clean up, Ctrl/Cmd+0 fit, right-drag or Move tool to pan, wheel to zoom.
 
-## Limits (v1)
-Binary output formats are not supported. No stereo (wedges, E/Z, R/S), no query atoms/R-groups, no reaction arrows, no selection box.
+## Limits
+Binary output formats are not supported. Wedge and hashed bonds are drawn and saved, but there is no E/Z or R/S perception, no query atoms/R-groups, no reaction arrows, no selection box.
 Aromatic rings are stored in Kekule form. Layout of large fused or bridged systems is approximate.
+
+## Changelog
+- **1.0.1** (December 2026)
+  - Wedge, hashed and inward (flipped) wedge bonds, with toolbar tools, the W shortcut and Molfile support
+  - Molfile/SDF import no longer trims the text before parsing, so a blank title line no longer shifts the counts line
+  - 3D check: angles of 50-70° inside 3- and 4-membered rings are no longer flagged as errors
+  - `minimatch` pinned to 11.0.9 through npm overrides to clear audit findings
+  - MIT license added
+- **1.0.0**: first release. Structure editor with Open Babel integration, hydrogens, 2D to 3D and 3D check
+
+## License
+MIT, see [LICENSE](LICENSE). Open Babel, if you install it, is a separate program under the GPL.
