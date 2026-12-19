@@ -1,7 +1,7 @@
 {
   "title": "Kekule Sketch",
   "upload_type": "software",
-  "description": "<p>Kekule Sketch is a desktop chemical structure editor built with Electron. You can draw molecules, read and write SMILES and Molfiles, draw wedge and hashed stereo bonds, see the formula and mass, and add hydrogens. A built-in copy of RDKit (WebAssembly) converts file formats (Molfile V2000/V3000, SDF, SMILES, InChI, PDB, Mol2, XYZ, CML) and generates 3D structures (ETKDGv3 and MMFF94), which the app's own 3D check then reviews. Its own chemistry code is a clean-room implementation.</p><p>Installers for macOS, Windows and Linux are attached to each GitHub release. Benchmark results against native RDKit are in bench/RESULTS.md.</p>",
+  "description": "<p>Kekule Sketch is a desktop chemical structure editor built with Electron. You can draw molecules, read and write SMILES and Molfiles, draw wedge and hashed stereo bonds, see the formula and mass, and add hydrogens. A built-in copy of RDKit (WebAssembly) reads Molfile V2000/V3000, SDF, SMILES, InChI, PDB and Mol2, writes those (except Mol2) plus XYZ, CML and InChIKey, and generates 3D structures (ETKDGv3 and MMFF94), which the app's own 3D check then reviews. Its own chemistry code is a clean-room implementation.</p><p>Installers for macOS, Windows and Linux are attached to each GitHub release. Benchmark results against native RDKit are in bench/RESULTS.md.</p>",
   "creators": [
     {
       "name": "sachinharle"
