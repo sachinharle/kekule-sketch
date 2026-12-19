@@ -61,12 +61,16 @@ Binary output formats are not supported. Wedge and hashed bonds are drawn and sa
 Aromatic rings are stored in Kekule form. Layout of large fused or bridged systems is approximate.
 
 ## Changelog
-- **1.0.1** (December 2026)
-  - Wedge, hashed and inward (flipped) wedge bonds, with toolbar tools, the W shortcut and Molfile support
+- **1.0.2** (December 2026)
   - Molfile/SDF import no longer trims the text before parsing, so a blank title line no longer shifts the counts line
   - 3D check: angles of 50-70° inside 3- and 4-membered rings are no longer flagged as errors
-  - `minimatch` pinned to 11.0.9 through npm overrides to clear audit findings
+  - New app icon
+  - Windows installer and Linux AppImage, alongside the macOS build
+  - Electron updated to 45.7.0
   - MIT license added
+- **1.0.1** (December 2026)
+  - Wedge, hashed and inward (flipped) wedge bonds, with toolbar tools, the W shortcut and Molfile support
+  - `minimatch` pinned to 11.0.9 through npm overrides to clear audit findings
 - **1.0.0**: first release. Structure editor with Open Babel integration, hydrogens, 2D to 3D and 3D check
 
 ## Contributing

@@ -1,6 +1,6 @@
 {
   "name": "kekule-sketch",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A desktop chemical structure editor (clean-room implementation)",
   "keywords": [
     "chemistry",
