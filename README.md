@@ -2,11 +2,12 @@
 
 [![Tests](https://github.com/sachinmitwpu/kekule-sketch/actions/workflows/test.yml/badge.svg)](https://github.com/sachinmitwpu/kekule-sketch/actions/workflows/test.yml)
 [![Latest release](https://img.shields.io/github/v/release/sachinmitwpu/kekule-sketch)](https://github.com/sachinmitwpu/kekule-sketch/releases/latest)
+[![Release date](https://img.shields.io/github/release-date/sachinmitwpu/kekule-sketch)](https://github.com/sachinmitwpu/kekule-sketch/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/sachinmitwpu/kekule-sketch/total)](https://github.com/sachinmitwpu/kekule-sketch/releases)
 [![License: MIT](https://img.shields.io/github/license/sachinmitwpu/kekule-sketch)](LICENSE)
 [![Electron](https://img.shields.io/github/package-json/dependency-version/sachinmitwpu/kekule-sketch/dev/electron?logo=electron&label=electron)](https://www.electronjs.org/)
-[![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)](https://github.com/sachinmitwpu/kekule-sketch/releases)
-[![Open Babel: optional](https://img.shields.io/badge/Open%20Babel-optional-lightgrey)](https://openbabel.org/)
+[![Platforms: macOS (Apple silicon, Intel), Windows, Linux](https://img.shields.io/badge/platform-macOS%20%28Apple%20silicon%20%26%20Intel%29%20%7C%20Windows%20%7C%20Linux-blue)](#install)
+[![Open Babel: needed for file conversion](https://img.shields.io/badge/Open%20Babel-needed%20for%20file%20conversion-orange)](#open-babel)
 [![Last commit](https://img.shields.io/github/last-commit/sachinmitwpu/kekule-sketch)](https://github.com/sachinmitwpu/kekule-sketch/commits/main)
 [![Stars](https://img.shields.io/github/stars/sachinmitwpu/kekule-sketch?style=social)](https://github.com/sachinmitwpu/kekule-sketch/stargazers)
 
