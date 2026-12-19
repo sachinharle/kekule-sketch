@@ -85,7 +85,15 @@ Run `npm test` before you open a pull request. It must pass without Electron ins
 2. Add the new version to the **Changelog** in `README.md`. That entry becomes the release notes.
 3. Commit to `main`, then tag and push: `git tag v1.0.2 && git push origin v1.0.2`.
 4. The **Release** workflow runs the tests, builds the macOS, Windows and Linux installers, and attaches them to a **draft** release.
-5. Check the draft on the releases page and publish it.
+5. When the workflow has finished, go to the releases page, find the card marked **Draft** and click its pencil (edit) icon. Check the notes and the attached files, make sure **Set as the latest release** is ticked, and click **Publish release**.
+   - Publish **that draft**. Do not use **Draft a new release** or the tag's page: they create a second release for the same tag, with no installers attached.
+   - Publish once. Zenodo archives every published release and gives it a new DOI, so publishing a second release for the same tag makes a duplicate Zenodo record, which only Zenodo support can delete. Editing a release that is already published does not make a new record.
+6. Once Zenodo has archived the release (usually within minutes), find the new version's DOI on the Zenodo record. Then, in a follow-up commit to `main`, update the `doi`, the version's `identifiers` entry, `version` and `date-released` in `CITATION.cff`, and the version DOI and example citation under **Citing** in `README.md`.
+
+If a release goes wrong:
+
+- **The published release has no installers.** Re-run the tag's **Release** workflow run (Actions → Release → the run for the tag → **Re-run all jobs**). It builds the installers again and attaches them to the release that is already published. Then delete any leftover draft for that tag.
+- **Pasted release notes lost their formatting.** Paste the Markdown source, not text copied from a rendered page: section headings start with `## `, list items with `- `, and the download table uses `|`.
 
 The tag must match the `package.json` version, or the workflow stops before building. The macOS apps are ad-hoc signed, which is free, so macOS asks users to confirm the first launch once; the Windows and Linux installers are not signed. There is no paid Apple or Windows signing.
 
