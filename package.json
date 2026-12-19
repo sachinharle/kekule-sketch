@@ -1,6 +1,6 @@
 {
   "name": "kekule-sketch",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "A desktop chemical structure editor (clean-room implementation)",
   "keywords": [
     "chemistry",
@@ -18,11 +18,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sachinmitwpu/kekule-sketch.git"
+    "url": "git+https://github.com/sachinharle/kekule-sketch.git"
   },
-  "homepage": "https://github.com/sachinmitwpu/kekule-sketch#readme",
+  "homepage": "https://github.com/sachinharle/kekule-sketch#readme",
   "bugs": {
-    "url": "https://github.com/sachinmitwpu/kekule-sketch/issues"
+    "url": "https://github.com/sachinharle/kekule-sketch/issues"
   },
   "license": "MIT",
   "main": "src/main.js",

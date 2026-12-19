@@ -6,7 +6,7 @@ Everyone taking part in this project is expected to follow the [Code of Conduct]
 
 ## Reporting bugs and asking for features
 
-Open an issue at https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose and pick a form: **Bug report**, **Wrong chemistry result** or **Feature request**. For a bug, please include:
+Open an issue at https://github.com/sachinharle/kekule-sketch/issues/new/choose and pick a form: **Bug report**, **Wrong chemistry result** or **Feature request**. For a bug, please include:
 
 - what you did, what you expected, and what happened instead
 - the molecule involved, as SMILES or an attached Molfile, if it is about a structure
@@ -20,7 +20,7 @@ Please do not report security problems in a public issue. See [SECURITY.md](SECU
 
 You need Node.js 22 or later.
 
-    git clone https://github.com/sachinmitwpu/kekule-sketch.git
+    git clone https://github.com/sachinharle/kekule-sketch.git
     cd kekule-sketch
     npm install
     npm start      # run the app

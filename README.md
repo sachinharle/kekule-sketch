@@ -1,15 +1,15 @@
 # Kekule Sketch
 
-[![Tests](https://github.com/sachinmitwpu/kekule-sketch/actions/workflows/test.yml/badge.svg)](https://github.com/sachinmitwpu/kekule-sketch/actions/workflows/test.yml)
-[![Latest release](https://img.shields.io/github/v/release/sachinmitwpu/kekule-sketch)](https://github.com/sachinmitwpu/kekule-sketch/releases/latest)
-[![Release date](https://img.shields.io/github/release-date/sachinmitwpu/kekule-sketch)](https://github.com/sachinmitwpu/kekule-sketch/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/sachinmitwpu/kekule-sketch/total)](https://github.com/sachinmitwpu/kekule-sketch/releases)
-[![License: MIT](https://img.shields.io/github/license/sachinmitwpu/kekule-sketch)](LICENSE)
-[![Electron](https://img.shields.io/github/package-json/dependency-version/sachinmitwpu/kekule-sketch/dev/electron?logo=electron&label=electron)](https://www.electronjs.org/)
+[![Tests](https://github.com/sachinharle/kekule-sketch/actions/workflows/test.yml/badge.svg)](https://github.com/sachinharle/kekule-sketch/actions/workflows/test.yml)
+[![Latest release](https://img.shields.io/github/v/release/sachinharle/kekule-sketch)](https://github.com/sachinharle/kekule-sketch/releases/latest)
+[![Release date](https://img.shields.io/github/release-date/sachinharle/kekule-sketch)](https://github.com/sachinharle/kekule-sketch/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/sachinharle/kekule-sketch/total)](https://github.com/sachinharle/kekule-sketch/releases)
+[![License: MIT](https://img.shields.io/github/license/sachinharle/kekule-sketch)](LICENSE)
+[![Electron](https://img.shields.io/github/package-json/dependency-version/sachinharle/kekule-sketch/dev/electron?logo=electron&label=electron)](https://www.electronjs.org/)
 [![Platforms: macOS (Apple silicon, Intel), Windows, Linux](https://img.shields.io/badge/platform-macOS%20%28Apple%20silicon%20%26%20Intel%29%20%7C%20Windows%20%7C%20Linux-blue)](#install)
 [![RDKit: built in](https://img.shields.io/badge/RDKit-built%20in-brightgreen)](#file-formats-and-3d)
-[![Last commit](https://img.shields.io/github/last-commit/sachinmitwpu/kekule-sketch)](https://github.com/sachinmitwpu/kekule-sketch/commits/main)
-[![Stars](https://img.shields.io/github/stars/sachinmitwpu/kekule-sketch?style=social)](https://github.com/sachinmitwpu/kekule-sketch/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/sachinharle/kekule-sketch)](https://github.com/sachinharle/kekule-sketch/commits/main)
+[![Stars](https://img.shields.io/github/stars/sachinharle/kekule-sketch?style=social)](https://github.com/sachinharle/kekule-sketch/stargazers)
 
 A desktop chemical structure editor built with Electron. Its drawing and chemistry code (valence rules, formula/mass,
 SMILES and Molfile I/O, 2D layout, the 3D check) is original and written from scratch, with no code from any other editor.
@@ -36,7 +36,7 @@ nothing else to install.
 - [License](#license)
 
 ## Install
-Download the file for your computer from the [latest release](https://github.com/sachinmitwpu/kekule-sketch/releases/latest):
+Download the file for your computer from the [latest release](https://github.com/sachinharle/kekule-sketch/releases/latest):
 
 | Your computer | File |
 |---|---|
@@ -229,9 +229,13 @@ Not necessarily. The check catches common problems such as overlapping atoms, od
 No. Kekule Sketch is a separate project, and all of its chemistry code is written from scratch.
 
 **How do I report a bug or ask for a feature?**
-Open an [issue](https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose). For security problems, see [SECURITY.md](SECURITY.md) instead.
+Open an [issue](https://github.com/sachinharle/kekule-sketch/issues/new/choose). For security problems, see [SECURITY.md](SECURITY.md) instead.
 
 ## Changelog
+- **1.0.5** (December 2026)
+  - The repository moved to [sachinharle/kekule-sketch](https://github.com/sachinharle/kekule-sketch); old links redirect
+  - Each release now gets a DOI from Zenodo
+  - Corrected the list of file formats in the Zenodo metadata
 - **1.0.4** (December 2026)
   - RDKit replaces Open Babel and is built into the app, so there is nothing else to install. It handles file conversion (Molfile V2000/V3000, SDF, SMILES, CXSMILES, InChI, InChIKey, PDB, CML; Mol2 to open, XYZ to save), Generate 3D (ETKDGv3, then MMFF94 or UFF; the same drawing always gives the same structure), hydrogens added in 3D, and the energy in the 3D check
   - Generate 3D places the ions of a salt side by side instead of on top of each other

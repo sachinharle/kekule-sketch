@@ -3,7 +3,7 @@
 ## Supported versions
 
 Security fixes go into the latest release only. Please update to the newest version from the
-[releases page](https://github.com/sachinmitwpu/kekule-sketch/releases) before reporting.
+[releases page](https://github.com/sachinharle/kekule-sketch/releases) before reporting.
 
 | Version | Supported |
 |---|---|
@@ -16,7 +16,7 @@ Security fixes go into the latest release only. Please update to the newest vers
 
 Report them privately through GitHub instead:
 
-1. Open the [Security tab](https://github.com/sachinmitwpu/kekule-sketch/security) of this repository.
+1. Open the [Security tab](https://github.com/sachinharle/kekule-sketch/security) of this repository.
 2. Click **Report a vulnerability**.
 3. Fill in the form. Only you and the maintainer can see it.
 
