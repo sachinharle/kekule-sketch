@@ -2,6 +2,29 @@
   "name": "kekule-sketch",
   "version": "1.0.1",
   "description": "A desktop chemical structure editor (clean-room implementation)",
+  "keywords": [
+    "chemistry",
+    "cheminformatics",
+    "molecule-editor",
+    "chemical-structure",
+    "structure-editor",
+    "molecular-drawing",
+    "smiles",
+    "molfile",
+    "openbabel",
+    "electron",
+    "stereochemistry",
+    "3d-molecules"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sachinmitwpu/kekule-sketch.git"
+  },
+  "homepage": "https://github.com/sachinmitwpu/kekule-sketch#readme",
+  "bugs": {
+    "url": "https://github.com/sachinmitwpu/kekule-sketch/issues"
+  },
+  "license": "MIT",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
