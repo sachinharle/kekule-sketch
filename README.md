@@ -55,10 +55,59 @@ With Open Babel you get:
 - Stereo flags survive atom removal and Molfile save/load (V2000 bond stereo 1 = wedge, 6 = hash).
 - The wedge rules live in `src/wedgeBonds.js` as pure functions, so they are tested under plain Node.
 
-## Shortcuts
-Hover an atom: C N O S P F, L=Cl, B=Br, I, H set the element; + / - change the charge; Delete removes it.
-Hover a bond: 1 / 2 / 3 set the order; W makes a single bond a wedge; Delete removes it.
-Ctrl/Cmd+Z undo, Ctrl/Cmd+Shift+Z redo, Ctrl/Cmd+L clean up, Ctrl/Cmd+0 fit, right-drag or Move tool to pan, wheel to zoom.
+## Keyboard shortcuts
+On macOS, use Cmd in place of Ctrl. Single-key shortcuts work in the 2D view, and not while you are typing in a text box.
+
+**Files and commands**
+
+| Shortcut | Action |
+|---|---|
+| Ctrl+N | New structure |
+| Ctrl+O | Open a file |
+| Ctrl+S | Save as Molfile |
+| Ctrl+E | Export PNG |
+| Ctrl+Shift+E | Export or convert to another format |
+| Ctrl+Z | Undo |
+| Ctrl+Shift+Z or Ctrl+Y | Redo |
+| Ctrl+L | Clean up the 2D layout |
+| Ctrl+0 | Fit the structure to the window |
+| Ctrl+H | Add hydrogens |
+| Ctrl+3 | Generate 3D (Open Babel) |
+| Ctrl+Shift+3 | Check the 3D structure |
+
+**Tools**
+
+| Key | Tool |
+|---|---|
+| M | Move atoms, or pan |
+| E | Eraser |
+| 1 / 2 / 3 | Single, double or triple bond |
+
+**With the pointer over an atom**
+
+| Key | Action |
+|---|---|
+| C, N, O, S, P, F, I, H | Change the element |
+| L / B | Change to Cl / Br |
+| + (or =) / - | Raise / lower the charge |
+| Delete or Backspace | Remove the atom |
+
+**With the pointer over a bond**
+
+| Key | Action |
+|---|---|
+| 1 / 2 / 3 | Set the bond order (clears any wedge or hash) |
+| W | Make a single bond (or a hashed bond) a wedge. To flip a wedge, click it with the Wedge tool |
+| Delete or Backspace | Remove the bond |
+
+**Mouse**
+
+| Action | 2D view | 3D view |
+|---|---|---|
+| Scroll wheel | Zoom at the pointer | Zoom |
+| Right-drag or middle-drag | Pan | |
+| Drag with the Move tool | Move an atom, or pan from empty space | |
+| Drag | Draw with the current tool | Rotate |
 
 ## Limits
 Binary output formats are not supported. Wedge and hashed bonds are drawn and saved, but there is no E/Z or R/S perception, no query atoms/R-groups, no reaction arrows, no selection box.
