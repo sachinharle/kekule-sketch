@@ -121,6 +121,15 @@ jobs:
           if [ ! -s notes.md ] || [ -z "$(tr -d '[:space:]' < notes.md)" ]; then
             echo "See the Changelog in the README." > notes.md
           fi
+          # Citation: the Zenodo DOI for all versions. Zenodo gives this release its own
+          # DOI once it is published; the badge links to the record that lists it.
+          {
+            echo
+            echo "## Cite"
+            echo "[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25416167.svg)](https://doi.org/10.5281/zenodo.25416167)"
+            echo
+            echo "Zenodo archives every release. The DOI above always points to the latest version; the record lists the DOI of each version."
+          } >> notes.md
           cat notes.md
 
       - name: Create draft release, or add files to an existing one
