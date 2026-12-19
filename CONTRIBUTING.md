@@ -26,7 +26,7 @@ You need Node.js 22 or later.
     npm start      # run the app
     npm test       # run the tests
 
-Open Babel is optional. Without it, the app works with built-in Molfile and SMILES only. The tests use a fake `obabel` script in `tests/`, so you do not need Open Babel to run them.
+To use the app with structure files in other formats, install Open Babel (see the README). The tests use a fake `obabel` script in `tests/`, so you do not need Open Babel to run them, and they also pass if you have it installed.
 
 ## Where things are
 

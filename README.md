@@ -17,8 +17,9 @@ SMILES and Molfile I/O, 2D layout) is original and written from scratch. It cont
 
 **Contents**
 
-- [Run](#run)
-- [Open Babel (optional, recommended)](#open-babel-optional-recommended)
+- [Install](#install)
+- [Open Babel](#open-babel)
+- [Run from source](#run-from-source)
 - [Hydrogens, 3D and checking](#hydrogens-3d-and-checking)
 - [Features](#features)
 - [Wedge and hashed bonds](#wedge-and-hashed-bonds)
@@ -29,23 +30,50 @@ SMILES and Molfile I/O, 2D layout) is original and written from scratch. It cont
 - [Contributing](#contributing)
 - [License](#license)
 
-## Run
+## Install
+Download the file for your computer from the [latest release](https://github.com/sachinmitwpu/kekule-sketch/releases/latest):
+
+| Your computer | File |
+|---|---|
+| Mac with Apple silicon (M1 or later) | `Kekule.Sketch-<version>-arm64.dmg` |
+| Mac with an Intel processor | `Kekule.Sketch-<version>-x64.dmg` (from version 1.0.3) |
+| Windows | `Kekule.Sketch.Setup.<version>.exe` |
+| Linux | `Kekule.Sketch-<version>.AppImage` |
+
+The installers are not signed with a paid developer certificate, so your computer warns you the first time:
+
+- **macOS:** open the `.dmg` and drag Kekule Sketch to Applications. The first time you open it, macOS says it cannot verify the developer. Click **Done**, go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. Version 1.0.2 and earlier may instead say the app "is damaged"; see the [FAQ](#faq).
+- **Windows:** run the installer. If you see "Windows protected your PC", click **More info**, then **Run anyway**.
+- **Linux:** make the AppImage executable and run it: `chmod +x Kekule.Sketch-*.AppImage`, then `./Kekule.Sketch-*.AppImage`.
+
+Then install Open Babel (below) to work with structure files.
+
+## Open Babel
+Open Babel is needed to open, save and convert structure files. Without it, the app only reads and writes SMILES and Molfile/SDF (V2000).
+Install Open Babel 3.x separately:
+
+| System | How to install |
+|---|---|
+| macOS | `brew install open-babel` (with [Homebrew](https://brew.sh)) |
+| Ubuntu or Debian | `sudo apt install openbabel` |
+| Fedora | `sudo dnf install openbabel` |
+| Windows | Run the Windows installer from the [Open Babel releases page](https://github.com/openbabel/openbabel/releases) and keep the default folder |
+| Any system with conda | `conda install -c conda-forge openbabel` |
+
+Then restart Kekule Sketch, or click **Check again** in its Open Babel panel. The app finds `obabel` on your PATH and in the usual install folders; if it still says Open Babel is not found, click **Set path** and choose the `obabel` program (`obabel.exe` on Windows).
+The app runs `obabel` as a separate program, so Open Babel's GPL license applies to it, not to this app's code.
+
+With Open Babel you get:
+- **Open** any format Open Babel can read
+- **Export** to every format your Open Babel build can write (SDF, MOL2, PDB, XYZ, CML, InChI, InChIKey, canonical SMILES and more)
+- **Generate 3D** (`--gen3d`, plus optional MMFF94 minimization) and **Add H** on a 3D structure (`-h`)
+- An MMFF94 energy line in the 3D check, if `obenergy` is installed alongside
+
+## Run from source
     npm install
     npm start          # launch the app
     npm test           # core, 3D check, Open Babel plumbing and wedge/hash bond tests (no Electron or Open Babel needed)
     npm run dist       # build an installer for your OS (electron-builder)
-
-## Open Babel (optional, recommended)
-Install Open Babel 3.x separately (openbabel.org, `brew install open-babel`, `apt install openbabel`, or the Windows installer).
-The app finds `obabel` on your PATH automatically; otherwise use **Set path** in the Open Babel panel.
-It runs `obabel` as a separate program, so Open Babel's GPL license applies to it, not to this app's code.
-Without it the app still works, with built-in Molfile and SMILES only.
-
-With Open Babel you get:
-- **Export** to every format your Open Babel build can write (SDF, MOL2, PDB, XYZ, CML, InChI, InChIKey, canonical SMILES and more)
-- **Open** any format Open Babel can read
-- **Generate 3D** (`--gen3d`, plus optional MMFF94 minimization) and **Add H** on a 3D structure (`-h`)
-- An MMFF94 energy line in the 3D check, if `obenergy` is installed alongside
 
 ## Hydrogens, 3D and checking
 - **Add H / Remove H** work on the 2D drawing with built-in code (hydrogens are placed in free space around each atom).
@@ -129,12 +157,13 @@ Aromatic rings are stored in Kekule form. Layout of large fused or bridged syste
 
 ## FAQ
 
-**macOS says "Kekule Sketch is damaged and can't be opened" or "cannot be opened because the developer cannot be verified".**
-The app is not code-signed, so macOS blocks it the first time. Move it to Applications, then run this in Terminal and open it again:
+**macOS says it cannot verify the developer of Kekule Sketch.**
+The app is not signed with a paid Apple developer certificate. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
+
+**macOS says "Kekule Sketch is damaged and can't be opened".**
+Versions 1.0.2 and earlier were not signed at all, which macOS reports this way. Download the latest version, or move the app to Applications and run this in Terminal, then open it again:
 
     xattr -dr com.apple.quarantine "/Applications/Kekule Sketch.app"
-
-If macOS only says the developer cannot be verified, you can instead go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
 **Windows says "Windows protected your PC".**
 The installer is not code-signed. Click **More info**, then **Run anyway**.
@@ -143,10 +172,10 @@ The installer is not code-signed. Click **More info**, then **Run anyway**.
 Make it executable, then run it: `chmod +x Kekule.Sketch-*.AppImage`, then `./Kekule.Sketch-*.AppImage`. If it does not start because FUSE is missing, run it with `--appimage-extract-and-run`.
 
 **Is there a build for Intel Macs?**
-The releases include Apple silicon builds only. On an Intel Mac, run the app from source (see [Run](#run)), or build an installer for your Mac with `npm run dist`.
+Yes, from version 1.0.3: download the file ending in `-x64.dmg`. For 1.0.2 and earlier, run the app from source (see [Run from source](#run-from-source)).
 
 **Do I need Open Babel?**
-No. Drawing, formula and mass, valence warnings, hydrogens, SMILES, Molfile, PNG export and the 3D check work without it. You need Open Babel for other file formats and for **Generate 3D**.
+Yes, to work with structure files: Open Babel opens, saves and converts every format other than SMILES and Molfile/SDF (V2000), and it powers **Generate 3D**. Drawing, formula and mass, valence warnings, hydrogens, PNG export and the 3D check work without it. See [Open Babel](#open-babel) for how to install it.
 
 **Open Babel is installed, but the app says it is not found.**
 The app looks for `obabel` on your PATH and in `/opt/homebrew/bin`, `/usr/local/bin`, `/usr/bin`, `/opt/local/bin` and `/snap/bin`. On Windows it also checks `C:\Program Files\OpenBabel-3.1.1`. If yours is elsewhere, click **Set path** in the Open Babel panel and choose the `obabel` program (`obabel.exe` on Windows). The app remembers it.
@@ -176,6 +205,10 @@ No. Kekule Sketch is a separate project, and all of its chemistry code is writte
 Open an [issue](https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose). For security problems, see [SECURITY.md](SECURITY.md) instead.
 
 ## Changelog
+- **1.0.3** (unreleased)
+  - macOS apps are ad-hoc signed, so macOS no longer reports them as damaged; it asks you to confirm the first launch instead
+  - Builds for Intel Macs (`x64`), alongside Apple silicon (`arm64`)
+  - Install instructions for the app and for Open Babel in the README
 - **1.0.2** (December 2026)
   - Molfile/SDF import no longer trims the text before parsing, so a blank title line no longer shifts the counts line
   - 3D check: angles of 50-70° inside 3- and 4-membered rings are no longer flagged as errors
