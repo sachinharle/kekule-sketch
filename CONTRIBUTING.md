@@ -4,7 +4,7 @@ Thanks for your interest in improving Kekule Sketch. Bug reports, chemistry corr
 
 ## Reporting bugs and asking for features
 
-Open an issue at https://github.com/sachinmitwpu/kekule-sketch/issues. For a bug, please include:
+Open an issue at https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose and pick a form: **Bug report**, **Wrong chemistry result** or **Feature request**. For a bug, please include:
 
 - what you did, what you expected, and what happened instead
 - the molecule involved, as SMILES or an attached Molfile, if it is about a structure

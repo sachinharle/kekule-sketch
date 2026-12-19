@@ -1,0 +1,57 @@
+name: Wrong chemistry result
+description: A formula, mass, valence warning, SMILES, Molfile, hydrogen or 3D check result is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please give the molecule, what the app reports, and what the correct answer is with its source. A source makes the fix much faster to check.
+  - type: textarea
+    id: molecule
+    attributes:
+      label: Molecule
+      description: SMILES or a Molfile. For a 3D check problem, paste the 3D Molfile.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which result is wrong?
+      options:
+        - Formula or molecular weight
+        - Valence warning
+        - SMILES import or export
+        - Molfile import or export
+        - Wedge or hashed bonds
+        - Add H or Remove H
+        - 2D layout (Clean up)
+        - 3D check
+        - Open Babel conversion or Generate 3D
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What the app reports
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should be
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source for the correct answer
+      description: For example a PubChem entry, a textbook, a paper, or the Molfile or SMILES specification.
+  - type: input
+    id: version
+    attributes:
+      label: Kekule Sketch version
+      description: The release you installed (for example 1.0.1), or the commit if you run it from source.
+    validations:
+      required: true

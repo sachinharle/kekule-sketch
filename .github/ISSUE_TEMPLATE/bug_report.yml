@@ -1,0 +1,67 @@
+name: Bug report
+description: Something in the app is broken or behaves unexpectedly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. If the problem is a wrong formula, mass, valence warning, SMILES or 3D check result, please use **Wrong chemistry result** instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Draw ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: molecule
+    attributes:
+      label: Molecule
+      description: If a structure is involved, paste it as SMILES or a Molfile.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Kekule Sketch version
+      description: The release you installed (for example 1.0.1), or the commit if you run it from source.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run it?
+      options:
+        - Release installer
+        - From source (npm start)
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: openbabel
+    attributes:
+      label: Open Babel version
+      description: Shown in the app's Open Babel panel, or run `obabel -V`. Write "not installed" if you don't use it.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or other details
+      description: Drag images here. Error messages from the app or a terminal help too.
