@@ -1,5 +1,6 @@
 # Kekule Sketch
 
+[![Tests](https://github.com/sachinmitwpu/kekule-sketch/actions/workflows/test.yml/badge.svg)](https://github.com/sachinmitwpu/kekule-sketch/actions/workflows/test.yml)
 [![Latest release](https://img.shields.io/github/v/release/sachinmitwpu/kekule-sketch)](https://github.com/sachinmitwpu/kekule-sketch/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/sachinmitwpu/kekule-sketch/total)](https://github.com/sachinmitwpu/kekule-sketch/releases)
 [![License: MIT](https://img.shields.io/github/license/sachinmitwpu/kekule-sketch)](LICENSE)
@@ -15,8 +16,7 @@ SMILES and Molfile I/O, 2D layout) is original and written from scratch. It cont
 ## Run
     npm install
     npm start          # launch the app
-    npm test           # core, 3D check and Open Babel plumbing tests (no Electron or Open Babel needed)
-    node src/testwedge.js  # wedge/hash bond tests
+    npm test           # core, 3D check, Open Babel plumbing and wedge/hash bond tests (no Electron or Open Babel needed)
     npm run dist       # build an installer for your OS (electron-builder)
 
 ## Open Babel (optional, recommended)

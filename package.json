@@ -28,7 +28,7 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node test.js && node test3d.js && node testbabel.js",
+    "test": "node test.js && node test3d.js && node testbabel.js && node src/testwedge.js",
     "dist": "electron-builder"
   },
   "devDependencies": {
