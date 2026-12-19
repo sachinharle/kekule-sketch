@@ -1,5 +1,14 @@
 # Kekule Sketch
 
+[![Latest release](https://img.shields.io/github/v/release/sachinmitwpu/kekule-sketch)](https://github.com/sachinmitwpu/kekule-sketch/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/sachinmitwpu/kekule-sketch/total)](https://github.com/sachinmitwpu/kekule-sketch/releases)
+[![License: MIT](https://img.shields.io/github/license/sachinmitwpu/kekule-sketch)](LICENSE)
+[![Electron](https://img.shields.io/github/package-json/dependency-version/sachinmitwpu/kekule-sketch/dev/electron?logo=electron&label=electron)](https://www.electronjs.org/)
+[![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)](https://github.com/sachinmitwpu/kekule-sketch/releases)
+[![Open Babel: optional](https://img.shields.io/badge/Open%20Babel-optional-lightgrey)](https://openbabel.org/)
+[![Last commit](https://img.shields.io/github/last-commit/sachinmitwpu/kekule-sketch)](https://github.com/sachinmitwpu/kekule-sketch/commits/main)
+[![Stars](https://img.shields.io/github/stars/sachinmitwpu/kekule-sketch?style=social)](https://github.com/sachinmitwpu/kekule-sketch/stargazers)
+
 A desktop chemical structure editor built with Electron. All chemistry code (valence rules, formula/mass,
 SMILES and Molfile I/O, 2D layout) is original and written from scratch. It contains no code from any other editor.
 
