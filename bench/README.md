@@ -61,7 +61,7 @@ Runs of this benchmark found three bugs, all fixed in 1.0.4:
 What the results show about RDKit as the 3D engine, against Open Babel before 1.0.4:
 
 - RDKit built all 300 structures, with bonds and charges unchanged. The app's 3D check passed 299 of them, against
-  292 or 293 of 300 from Open Babel (its results vary a little between runs). The one RDKit failure has two oxygens 1.56 Å apart. Open Babel's failures include
+  292 to 294 of 300 from Open Babel (its results vary a little between runs). The one RDKit failure has two oxygens 1.56 Å apart. Open Babel's failures include
   phosphorus drawn with a 180° angle, and C–C bonds of 2 Å.
 - RDKit took a median of 15 ms per molecule, Open Babel about 95 ms.
 - For 78% of molecules the app's coordinates are the same as native RDKit's with the same seed. For the rest, small

@@ -167,7 +167,7 @@ for comparison. Full results and method: [bench/RESULTS.md](bench/RESULTS.md) an
 | SMILES and Molfile written, read back by RDKit as the same structure | 100% and >99.9% |
 | SD file and Molfile V3000 round trips; InChI identical to native RDKit's | >99.9% each |
 | Generate 3D succeeded, with the bonds and charges unchanged | 300 of 300 |
-| 3D structures that pass the app's 3D check: RDKit (now) and Open Babel (before 1.0.4) | 299 and about 292 of 300 |
+| 3D structures that pass the app's 3D check: RDKit (now) and Open Babel (before 1.0.4) | 299 and about 293 of 300 |
 | Generate 3D, median time per molecule: RDKit and Open Babel | 15 ms and about 95 ms |
 | 3D check catches a stretched bond or overlapping atoms | 100% each |
 | 2D layout, median time per molecule | 2.7 ms |

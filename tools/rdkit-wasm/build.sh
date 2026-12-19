@@ -19,7 +19,12 @@ WORK=${WORK:-$HERE/work}
 OUT=${OUT:-$HERE/../../src/vendor/rdkit}
 JOBS=${JOBS:-$(nproc)}
 mkdir -p "$WORK" "$OUT"
+WORK=$(cd "$WORK" && pwd)
+OUT=$(cd "$OUT" && pwd)
 cd "$WORK"
+# Reproducible output: no build folder paths in the binary (RDKit's error messages use __FILE__), and a fixed
+# date for __DATE__/__TIME__ (used by InChI), set below to the RDKit release commit's time
+REPRO="-ffile-prefix-map=$WORK=/build"
 
 # Emscripten
 [ -d emsdk ] || git clone -q https://github.com/emscripten-core/emsdk.git
@@ -38,13 +43,15 @@ if [ ! -d "$WORK/zlib" ]; then
   [ -d "zlib-$ZLIB_VERSION" ] || { curl -sfL "https://github.com/madler/zlib/releases/download/v$ZLIB_VERSION/zlib-$ZLIB_VERSION.tar.gz" | tar xz; }
   mkdir -p "zlib-$ZLIB_VERSION/build" && (cd "zlib-$ZLIB_VERSION/build" &&
     emcmake cmake -DCMAKE_BUILD_TYPE=Release -DZLIB_BUILD_TESTING=OFF -DZLIB_BUILD_SHARED=OFF \
-      -DCMAKE_C_FLAGS="$EH" -DCMAKE_EXE_LINKER_FLAGS="$EH" -DCMAKE_INSTALL_PREFIX="$WORK/zlib" .. > /dev/null &&
+      -DCMAKE_C_FLAGS="$EH $REPRO" -DCMAKE_EXE_LINKER_FLAGS="$EH" -DCMAKE_INSTALL_PREFIX="$WORK/zlib" .. > /dev/null &&
     make -j"$JOBS" > /dev/null && make install > /dev/null)
 fi
 
 # RDKit source, with kekule_rdkit.cpp added to the RDKit_minimal target and the 3D libraries linked
 SRC="$WORK/rdkit-$RDKIT_TAG"
 [ -d "$SRC" ] || git clone -q --depth 1 --branch "$RDKIT_TAG" https://github.com/rdkit/rdkit.git "$SRC"
+SOURCE_DATE_EPOCH=$(git -C "$SRC" log -1 --format=%ct)
+export SOURCE_DATE_EPOCH
 cp "$HERE/kekule_rdkit.cpp" "$SRC/Code/MinimalLib/"
 ML="$SRC/Code/MinimalLib/CMakeLists.txt"
 if ! grep -q kekule_rdkit.cpp "$ML"; then
@@ -73,8 +80,8 @@ emcmake cmake -DRDK_BUILD_MINIMAL_LIB=ON -DRDK_BUILD_FREETYPE_SUPPORT=OFF \
   -Dboost_headers_DIR="$WORK/boost/lib/cmake/boost_headers-$BOOST_VERSION" \
   -DZLIB_INCLUDE_DIR="$WORK/zlib/include" -DZLIB_LIBRARY="$WORK/zlib/lib/libz.a" \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_CXX_FLAGS="$EH -O3 -DNDEBUG" \
-  -DCMAKE_C_FLAGS="$EH -O3 -DNDEBUG -DCOMPILE_ANSI_ONLY" \
+  -DCMAKE_CXX_FLAGS="$EH $REPRO -O3 -DNDEBUG" \
+  -DCMAKE_C_FLAGS="$EH $REPRO -O3 -DNDEBUG -DCOMPILE_ANSI_ONLY" \
   -DCMAKE_EXE_LINKER_FLAGS="$EH -s STACK_OVERFLOW_CHECK=1 -s USE_PTHREADS=0 -s ALLOW_MEMORY_GROWTH=1 -s MAXIMUM_MEMORY=4GB -s MODULARIZE=1 -s EXPORT_NAME='initRDKitModule'" \
   .. > cmake.log
 # Same InChI fix as RDKit's own build (the InChI source is downloaded by the cmake step above)

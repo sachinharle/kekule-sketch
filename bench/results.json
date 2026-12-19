@@ -54,32 +54,32 @@
   },
   "timing_ms": {
     "t_parse": {
-      "median": 0.005743,
-      "p95": 0.011842,
-      "max": 0.408255
+      "median": 0.00702,
+      "p95": 0.014342,
+      "max": 0.27513
     },
     "t_layout": {
-      "median": 2.614923,
-      "p95": 10.35332,
-      "max": 211.412852
+      "median": 2.67126,
+      "p95": 10.623346,
+      "max": 213.002811
     },
     "t_smiles": {
-      "median": 0.013999,
-      "p95": 0.028237,
-      "max": 0.249188
+      "median": 0.01482,
+      "p95": 0.031358,
+      "max": 0.211049
     },
     "t_molfile": {
-      "median": 0.015181,
-      "p95": 0.031444,
-      "max": 0.286914
+      "median": 0.0156,
+      "p95": 0.033316,
+      "max": 0.267767
     },
     "t_molfile_in": {
-      "median": 0.013401,
-      "p95": 0.030447,
-      "max": 0.276027
+      "median": 0.013871,
+      "p95": 0.031611,
+      "max": 0.276469
     }
   },
-  "total2D_ms": 19827.209986,
+  "total2D_ms": 20162.357014,
   "formats": {
     "sdf": {
       "n": 4887,
@@ -117,14 +117,14 @@
     "max": 4.779072032064489
   },
   "gen3d_time_ms": {
-    "median": 15.084512,
-    "p95": 114.368582,
-    "max": 323.874805
+    "median": 15.459464,
+    "p95": 114.740704,
+    "max": 326.362331
   },
   "obabel_time_ms": {
-    "median": 95.70737100011684,
-    "p95": 138.99837600001774,
-    "max": 209.9961330000042
+    "median": 96.60064900026555,
+    "p95": 145.39414699993358,
+    "max": 209.8514620001879
   },
   "check3d": {
     "clean": {
@@ -144,8 +144,8 @@
     },
     "obabel": {
       "n": 300,
-      "with_errors": 7,
-      "with_warnings": 19,
+      "with_errors": 6,
+      "with_warnings": 17,
       "failed": 0
     }
   },
@@ -215,9 +215,9 @@
         "id": "4588",
         "smiles": "COC1=CC=C(C=C1OC)[CH]2[CH]3COC(=O)[CH]3CC4=C2C=C(OC)C(=C4)OC",
         "errors": [
-          "error: Bond C5\u2013C6 is 1.81 \u00c5 (expected about 1.37).",
-          "error: Bond C6\u2013C7 is 2.01 \u00c5 (expected about 1.52).",
-          "error: Bond C12\u2013C13 is 1.91 \u00c5 (expected about 1.52)."
+          "error: Bond C13\u2013O14 is 1.86 \u00c5 (expected about 1.42).",
+          "error: Bond C17\u2013C18 is 1.89 \u00c5 (expected about 1.52).",
+          "error: Angle C12\u2013C13\u2013O14 is only 64\u00b0."
         ]
       },
       {
@@ -235,13 +235,6 @@
         ]
       },
       {
-        "id": "4920",
-        "smiles": "C[CH](CCC(Br)=C(C)C)[CH]1CC[C]2(C)C3=C(CC[C]12C)[C]4(C)CC[CH](O)C(C)(C)[CH]4CC3",
-        "errors": [
-          "error: Angle C28\u2013C27\u2013C29 is 161\u00b0 (expected about 109.5\u00b0)."
-        ]
-      },
-      {
         "id": "419",
         "smiles": "OP(O)(=O)C1=CC(=CC=C1)[N+]([O-])=O",
         "errors": [
@@ -252,9 +245,9 @@
         "id": "3349",
         "smiles": "NC1=CC(=C(C=C1)C(O)=O)O.C2CCN(C2)CCN3C4=C(SC5=C3C=CC=C5)C=CC=C4",
         "errors": [
-          "error: Bond C3\u2013C4 is 2.01 \u00c5 (expected about 1.52).",
+          "error: Bond C3\u2013C4 is 2.02 \u00c5 (expected about 1.52).",
           "error: Bond C4\u2013C5 is 1.78 \u00c5 (expected about 1.37).",
-          "error: Bond C6\u2013C7 is 1.73 \u00c5 (expected about 1.37)."
+          "error: Bond C6\u2013C7 is 1.72 \u00c5 (expected about 1.37)."
         ]
       }
     ],
