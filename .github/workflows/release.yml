@@ -103,7 +103,7 @@ jobs:
             !inlog            { next }
             /^- \*\*/         { if (found) exit; if (index($0, "**" v "**")) found = 1 }
             found             { print }
-          ' README.md | sed -E '1s/^- \*\*[^*]+\*\*:? *//; s/^  //' > notes.md
+          ' README.md | sed -E '1s/^- \*\*[^*]+\*\*:? *//; 1s/^\([^)]*\) *$//; s/^  //' | sed '/./,$!d' > notes.md
           if [ ! -s notes.md ] || [ -z "$(tr -d '[:space:]' < notes.md)" ]; then
             echo "See the Changelog in the README." > notes.md
           fi
