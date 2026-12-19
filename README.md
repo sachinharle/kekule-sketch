@@ -24,6 +24,7 @@ SMILES and Molfile I/O, 2D layout) is original and written from scratch. It cont
 - [Wedge and hashed bonds](#wedge-and-hashed-bonds)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Limits](#limits)
+- [FAQ](#faq)
 - [Changelog](#changelog)
 - [Contributing](#contributing)
 - [License](#license)
@@ -125,6 +126,54 @@ On macOS, use Cmd in place of Ctrl. Single-key shortcuts work in the 2D view, an
 ## Limits
 Binary output formats are not supported. Wedge and hashed bonds are drawn and saved, but there is no E/Z or R/S perception, no query atoms/R-groups, no reaction arrows, no selection box.
 Aromatic rings are stored in Kekule form. Layout of large fused or bridged systems is approximate.
+
+## FAQ
+
+**macOS says "Kekule Sketch is damaged and can't be opened" or "cannot be opened because the developer cannot be verified".**
+The app is not code-signed, so macOS blocks it the first time. Move it to Applications, then run this in Terminal and open it again:
+
+    xattr -dr com.apple.quarantine "/Applications/Kekule Sketch.app"
+
+If macOS only says the developer cannot be verified, you can instead go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+**Windows says "Windows protected your PC".**
+The installer is not code-signed. Click **More info**, then **Run anyway**.
+
+**How do I run the Linux AppImage?**
+Make it executable, then run it: `chmod +x Kekule.Sketch-*.AppImage`, then `./Kekule.Sketch-*.AppImage`. If it does not start because FUSE is missing, run it with `--appimage-extract-and-run`.
+
+**Is there a build for Intel Macs?**
+The releases include Apple silicon builds only. On an Intel Mac, run the app from source (see [Run](#run)), or build an installer for your Mac with `npm run dist`.
+
+**Do I need Open Babel?**
+No. Drawing, formula and mass, valence warnings, hydrogens, SMILES, Molfile, PNG export and the 3D check work without it. You need Open Babel for other file formats and for **Generate 3D**.
+
+**Open Babel is installed, but the app says it is not found.**
+The app looks for `obabel` on your PATH and in `/opt/homebrew/bin`, `/usr/local/bin`, `/usr/bin`, `/opt/local/bin` and `/snap/bin`. On Windows it also checks `C:\Program Files\OpenBabel-3.1.1`. If yours is elsewhere, click **Set path** in the Open Babel panel and choose the `obabel` program (`obabel.exe` on Windows). The app remembers it.
+
+**Which file formats can I open and save?**
+Without Open Babel: SMILES and Molfile/SDF (V2000), plus PNG export. With Open Babel: any text format your Open Babel build can read or write, such as MOL2, PDB, XYZ, CML and InChI. Binary formats are not supported.
+
+**My SDF file has several molecules, but only one appears.**
+The app opens the first molecule in an SDF file.
+
+**Why are aromatic rings drawn with alternating double bonds?**
+Rings are stored and drawn in Kekulé form. Aromatic SMILES such as `c1ccccc1` are converted to alternating single and double bonds when they are loaded.
+
+**Does the app assign R/S or E/Z?**
+No. You can draw wedge and hashed bonds, and they are saved in Molfiles, but the app does not work out stereo labels from them.
+
+**Why does Generate 3D give slightly different results each time?**
+Open Babel builds the 3D structure with some randomness, so coordinates and the MMFF94 energy can differ a little between runs.
+
+**The 3D check passed. Does that mean the structure is correct?**
+Not necessarily. The check catches common problems such as overlapping atoms, odd bond lengths and angles, and missing hydrogens, using rule-of-thumb limits. It is not a force-field or quantum-chemistry validation.
+
+**Is this related to Kekule.js?**
+No. Kekule Sketch is a separate project, and all of its chemistry code is written from scratch.
+
+**How do I report a bug or ask for a feature?**
+Open an [issue](https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose). For security problems, see [SECURITY.md](SECURITY.md) instead.
 
 ## Changelog
 - **1.0.2** (December 2026)
