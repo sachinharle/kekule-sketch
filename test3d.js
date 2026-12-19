@@ -21,3 +21,9 @@ r=T.check(bad); console.log('bad check:', r.errors, r.warnings); r.items.forEach
 assert.ok(r.errors>=3,'broken methane must report overlap, bond length and angle errors');
 const flat=T.check(m).items[0].msg; console.log('flat:', flat); assert.match(flat,/one plane/);
 const noh=JSON.parse(JSON.stringify(meth)); noh.atoms=noh.atoms.slice(0,3); noh.bonds=noh.bonds.slice(0,2); const mh=T.check(noh).items.map(i=>i.msg); console.log('missing H:', mh); assert.ok(mh.some(x=>/implicit hydrogens/.test(x)));
+// a sulfone sulfur has four partners, so it is tetrahedral (about 109.5 degrees), not linear
+const tet=[[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]].map(v=>v.map(x=>x/Math.sqrt(3)));
+const sul={atoms:[{el:'S',x:0,y:0,z:0,charge:0}],bonds:[]};
+['C','C','O','O'].forEach((el,i)=>{const d=el==='C'?1.77:1.44; sul.atoms.push({el,x:tet[i][0]*d,y:tet[i][1]*d,z:tet[i][2]*d,charge:0}); sul.bonds.push({a:0,b:i+1,order:el==='O'?2:1});});
+const sa=T.check(sul).items.filter(i=>/Angle/.test(i.msg)).map(i=>i.msg); console.log('sulfone angles:', sa);
+assert.deepStrictEqual(sa,[],'a tetrahedral sulfone must not be reported as a bad angle');

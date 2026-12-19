@@ -44,13 +44,17 @@
     for (let c = 0; c < n; c++) {
       const nb = adj[c]; if (nb.length < 2 || METAL.has(A[c].el)) continue;
       const orders = nb.map(([, bi]) => mol.bonds[bi].order), triple = orders.includes(3), dbl = orders.filter((o) => o === 2).length;
-      const ideal = triple || dbl > 1 ? 180 : dbl ? 120 : 109.5;
+      // Ideal angle from the bonds, but an atom with four or more partners (counting implied hydrogens), such as
+      // the sulfur in a sulfone R-S(=O)(=O)-R, is tetrahedral or larger whatever its bond orders.
+      const partners = nb.length + (A[c].el === 'H' ? 0 : C.implicitH(mol, c));
+      const ideal = partners >= 5 ? null : partners === 4 ? 109.5 : triple || dbl > 1 ? 180 : dbl ? 120 : 109.5;
       for (let p = 0; p < nb.length; p++) for (let q = p + 1; q < nb.length; q++) {
         const i = nb[p][0], j = nb[q][0];
         const small = adj[i].some(([k]) => k === j) || adj[i].some(([k]) => k !== c && adj[j].some(([m]) => m === k));
         const u = sub(A[i], A[c]), v = sub(A[j], A[c]), cs = dot(u, v) / (len(u) * len(v) || 1);
         const ang = Math.acos(Math.max(-1, Math.min(1, cs))) * 180 / Math.PI;
         if (ang < 70 && !(small && ang >= 50)) add('error', 'Angle ' + lab(i) + '\u2013' + lab(c) + '\u2013' + lab(j) + ' is only ' + ang.toFixed(0) + '\u00b0.', [i, c, j]);
+        else if (ideal === null) continue;
         else if (!small && Math.abs(ang - ideal) > 45) add('error', 'Angle ' + lab(i) + '\u2013' + lab(c) + '\u2013' + lab(j) + ' is ' + ang.toFixed(0) + '\u00b0 (expected about ' + ideal + '\u00b0).', [i, c, j]);
         else if (!small && Math.abs(ang - ideal) > 25 && !(A[c].el === 'S' || A[c].el === 'P')) add('warn', 'Angle ' + lab(i) + '\u2013' + lab(c) + '\u2013' + lab(j) + ' is ' + ang.toFixed(0) + '\u00b0 (expected about ' + ideal + '\u00b0).', [i, c, j]);
       }

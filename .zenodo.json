@@ -1,0 +1,13 @@
+{
+  "title": "Kekule Sketch",
+  "upload_type": "software",
+  "description": "<p>Kekule Sketch is a desktop chemical structure editor built with Electron. You can draw molecules, read and write SMILES and Molfiles, draw wedge and hashed stereo bonds, see the formula and mass, and add hydrogens. With Open Babel installed it also converts file formats and generates and checks 3D structures. Its chemistry code is a clean-room implementation.</p><p>Installers for macOS, Windows and Linux are attached to each GitHub release. Benchmark results against RDKit are in bench/RESULTS.md.</p>",
+  "creators": [
+    { "name": "sachinharle" }
+  ],
+  "license": "mit",
+  "keywords": ["chemistry", "cheminformatics", "molecule editor", "chemical structure", "structure editor", "SMILES", "Molfile", "stereochemistry", "Open Babel", "Electron"],
+  "related_identifiers": [
+    { "identifier": "https://github.com/sachinmitwpu/kekule-sketch", "relation": "isSupplementTo", "scheme": "url" }
+  ]
+}

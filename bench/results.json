@@ -1,0 +1,236 @@
+{
+  "dataset": {
+    "file": "bench/data/nci_first_5k.smi",
+    "molecules": 4999,
+    "rdkit_unreadable": 8,
+    "with_stereo": 0,
+    "with_isotopes": 0
+  },
+  "supported": 4887,
+  "unsupported": {
+    "Unknown element (Co)": 31,
+    "Unknown element (Hg)": 22,
+    "Unknown element (Ni)": 14,
+    "Unknown element (Cd)": 8,
+    "Unknown element (Mn)": 8,
+    "Unknown element (Cr)": 6,
+    "Unknown element (Sn)": 4,
+    "Unknown element (Sb)": 3,
+    "Unknown element (Ce)": 2,
+    "Unknown element (Bi)": 1,
+    "Unknown element (Ti)": 1,
+    "Unknown element (Th)": 1,
+    "Unknown element (V)": 1,
+    "Unknown element (Zr)": 1,
+    "Unknown element (Pt)": 1
+  },
+  "formula_counts_match": 4887,
+  "charge_match": 4887,
+  "mw": {
+    "n": 4887,
+    "max_abs_diff": 0.04500000000007276,
+    "within_0.01": 4552,
+    "within_0.1": 4887
+  },
+  "smiles_roundtrip": 4887,
+  "molfile_roundtrip": 4886,
+  "molfile_import": {
+    "n": 4887,
+    "match": 4886
+  },
+  "layout": {
+    "kekule_sketch": {
+      "n": 4886,
+      "clash": 358,
+      "crossing": 626,
+      "median_cv": 0.03253291451401513
+    },
+    "rdkit": {
+      "n": 4887,
+      "clash": 10,
+      "crossing": 41,
+      "median_cv": 3.2238740924671433e-16
+    }
+  },
+  "timing_ms": {
+    "t_parse": {
+      "median": 0.006156,
+      "p95": 0.013794,
+      "max": 0.337446
+    },
+    "t_layout": {
+      "median": 2.71682,
+      "p95": 10.536969,
+      "max": 222.343301
+    },
+    "t_smiles": {
+      "median": 0.014721,
+      "p95": 0.031673,
+      "max": 0.201861
+    },
+    "t_molfile": {
+      "median": 0.016021,
+      "p95": 0.035396,
+      "max": 0.26412
+    },
+    "t_molfile_in": {
+      "median": 0.013992,
+      "p95": 0.031806,
+      "max": 0.270963
+    }
+  },
+  "total2D_ms": 20370.821261,
+  "check3d": {
+    "clean": {
+      "n": 300,
+      "with_errors": 7,
+      "with_warnings": 20
+    },
+    "stretched": {
+      "n": 300,
+      "with_errors": 299,
+      "with_warnings": 133
+    },
+    "overlap": {
+      "n": 300,
+      "with_errors": 300,
+      "with_warnings": 250
+    }
+  },
+  "check3d_clean_error_kinds": {
+    "Bond": 10,
+    "Angle": 6,
+    "Close": 4
+  },
+  "examples": {
+    "check3d_clean_warnings": [
+      "warn: Close contact O11\u2026H27: 1.82 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O1\u2026H20: 1.82 \u00c5 (van der Waals overlap).",
+      "warn: Bond C11\u2013C12 is 1.87 \u00c5 (expected about 1.52).",
+      "warn: Bond C11\u2013C20 is 1.83 \u00c5 (expected about 1.52).",
+      "warn: Bond C12\u2013C17 is 1.86 \u00c5 (expected about 1.52).",
+      "warn: Bond C18\u2013C19 is 1.78 \u00c5 (expected about 1.52).",
+      "warn: Bond C19\u2013C20 is 1.56 \u00c5 (expected about 1.37).",
+      "warn: Angle C11\u2013C12\u2013C13 is 81\u00b0 (expected about 109.5\u00b0).",
+      "warn: Angle C13\u2013C12\u2013C17 is 72\u00b0 (expected about 109.5\u00b0).",
+      "warn: Angle O14\u2013C15\u2013C17 is 76\u00b0 (expected about 120\u00b0).",
+      "warn: Close contact C11\u2026O14: 1.99 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O14\u2026C18: 2.06 \u00c5 (van der Waals overlap).",
+      "warn: Close contact C17\u2026H41: 1.95 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O10\u2026H24: 1.75 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O10\u2026H23: 1.76 \u00c5 (van der Waals overlap).",
+      "warn: Bond P2\u2013N7 is 1.54 \u00c5 (expected about 1.78).",
+      "warn: Bond N3\u2013P4 is 1.54 \u00c5 (expected about 1.78).",
+      "warn: Bond N5\u2013P6 is 1.54 \u00c5 (expected about 1.78).",
+      "warn: Close contact O9\u2026H28: 1.67 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O8\u2026H23: 1.66 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O11\u2026H22: 1.72 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O5\u2026H28: 1.62 \u00c5 (van der Waals overlap).",
+      "warn: Angle C27\u2013C26\u2013C28 is 141\u00b0 (expected about 109.5\u00b0).",
+      "warn: Double-bonded atom S10 is 0.73 \u00c5 out of plane.",
+      "warn: Close contact O14\u2026H29: 1.58 \u00c5 (van der Waals overlap).",
+      "warn: Bond S26\u2013O27 is 1.45 \u00c5 (expected about 1.71).",
+      "warn: Bond C2\u2013C3 is 1.65 \u00c5 (expected about 1.37).",
+      "warn: Bond C5\u2013C6 is 1.71 \u00c5 (expected about 1.52).",
+      "warn: Close contact C3\u2026C16: 1.95 \u00c5 (van der Waals overlap).",
+      "warn: Close contact C3\u2026C14: 2.02 \u00c5 (van der Waals overlap).",
+      "warn: Close contact C5\u2026C13: 2.10 \u00c5 (van der Waals overlap).",
+      "warn: Close contact C4\u2026C16: 2.12 \u00c5 (van der Waals overlap).",
+      "warn: Close contact C6\u2026C13: 2.19 \u00c5 (van der Waals overlap).",
+      "warn: Close contact C5\u2026C12: 2.19 \u00c5 (van der Waals overlap).",
+      "warn: Close contact C2\u2026C13: 2.24 \u00c5 (van der Waals overlap).",
+      "warn: Close contact C4\u2026C14: 2.26 \u00c5 (van der Waals overlap).",
+      "warn: 5 more close contacts not listed.",
+      "warn: Angle C15\u2013C21\u2013C23 is 142\u00b0 (expected about 109.5\u00b0).",
+      "warn: Angle C22\u2013C21\u2013C23 is 84\u00b0 (expected about 109.5\u00b0).",
+      "warn: Angle C22\u2013C21\u2013C30 is 138\u00b0 (expected about 109.5\u00b0).",
+      "warn: Angle C21\u2013C23\u2013C24 is 136\u00b0 (expected about 109.5\u00b0).",
+      "warn: Close contact O15\u2026H34: 1.71 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O14\u2026H19: 1.77 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O4\u2026H19: 1.81 \u00c5 (van der Waals overlap).",
+      "warn: Close contact N2\u2026H13: 1.82 \u00c5 (van der Waals overlap)."
+    ],
+    "check3d_missed": [
+      {
+        "id": "2915",
+        "kind": "stretched",
+        "items": [
+          "warn: Angle Fe4\u2013O5\u2013C6 is 75\u00b0 (expected about 109.5\u00b0).",
+          "warn: Angle C2\u2013C6\u2013O5 is 148\u00b0 (expected about 120\u00b0).",
+          "warn: Angle O5\u2013C6\u2013O7 is 87\u00b0 (expected about 120\u00b0)."
+        ]
+      }
+    ],
+    "check3d_clean_flagged": [
+      {
+        "id": "248",
+        "smiles": "OP(O)(F)=O",
+        "errors": [
+          "error: Angle O1\u2013P2\u2013O5 is 180\u00b0 (expected about 109.5\u00b0)."
+        ]
+      },
+      {
+        "id": "4588",
+        "smiles": "COC1=CC=C(C=C1OC)[CH]2[CH]3COC(=O)[CH]3CC4=C2C=C(OC)C(=C4)OC",
+        "errors": [
+          "error: Bond C13\u2013O14 is 1.86 \u00c5 (expected about 1.42).",
+          "error: Bond C17\u2013C18 is 1.89 \u00c5 (expected about 1.52).",
+          "error: Angle C12\u2013C13\u2013O14 is only 64\u00b0."
+        ]
+      },
+      {
+        "id": "4756",
+        "smiles": "O=P(OC1=CC=CC=C1)(OC2=CC=CC=C2)N=C=S",
+        "errors": [
+          "error: Angle O1\u2013P2\u2013N17 is 180\u00b0 (expected about 109.5\u00b0)."
+        ]
+      },
+      {
+        "id": "2043",
+        "smiles": "NP(=O)(OC1=CC=CC=C1)OC2=CC=CC=C2",
+        "errors": [
+          "error: Angle N1\u2013P2\u2013O11 is 180\u00b0 (expected about 109.5\u00b0)."
+        ]
+      },
+      {
+        "id": "419",
+        "smiles": "OP(O)(=O)C1=CC(=CC=C1)[N+]([O-])=O",
+        "errors": [
+          "error: Angle O1\u2013P2\u2013C5 is 180\u00b0 (expected about 109.5\u00b0)."
+        ]
+      },
+      {
+        "id": "3349",
+        "smiles": "NC1=CC(=C(C=C1)C(O)=O)O.C2CCN(C2)CCN3C4=C(SC5=C3C=CC=C5)C=CC=C4",
+        "errors": [
+          "error: Bond C3\u2013C4 is 2.05 \u00c5 (expected about 1.52).",
+          "error: Bond C4\u2013C5 is 1.77 \u00c5 (expected about 1.37).",
+          "error: Bond C6\u2013C7 is 1.72 \u00c5 (expected about 1.37)."
+        ]
+      },
+      {
+        "id": "1611",
+        "smiles": "CC(C)CCC[CH](C)[CH]1CC[C]2(C)C3=C(C(=O)C[C]12C)[C]4(C)CC[CH](O)C(C)(C)[CH]4CC3=O",
+        "errors": [
+          "error: Angle C28\u2013C27\u2013C29 is 155\u00b0 (expected about 109.5\u00b0)."
+        ]
+      }
+    ],
+    "formula_mismatch": [],
+    "smiles_roundtrip_fail": [],
+    "molfile_roundtrip_fail": [
+      "2033"
+    ],
+    "molfile_import_fail": [
+      "3432"
+    ]
+  },
+  "environment": {
+    "node": "v22.23.5",
+    "rdkit": "2026.09.3",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "obabel": "Open Babel 3.1.1 -- Mar 31 2024 -- 06:39:03"
+  }
+}

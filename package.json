@@ -1,6 +1,6 @@
 {
   "name": "kekule-sketch",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A desktop chemical structure editor (clean-room implementation)",
   "keywords": [
     "chemistry",
@@ -29,7 +29,8 @@
   "scripts": {
     "start": "electron .",
     "test": "node test.js && node test3d.js && node testbabel.js && node src/testwedge.js",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "bench": "python3 bench/run_benchmark.py"
   },
   "devDependencies": {
     "electron": "^45.7.0",

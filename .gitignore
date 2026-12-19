@@ -17,3 +17,4 @@ capture/
 checks/
 investigation.cany/
 .claude/
+__pycache__/

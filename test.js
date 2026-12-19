@@ -27,3 +27,14 @@ for (const [k,[s,f,m]] of Object.entries(tests)) {
 }
 console.log(bad?'FAILURES '+bad:'all formula checks passed');
 if(bad) process.exitCode=1;
+
+// Bracket atoms with an unusual hydrogen count (radicals) keep it through a Molfile, via the valence field
+const vtests=[['C[S](=O)=O','CH3O2S'],['Cl[I]Cl','Cl2I'],['[CH2]C','C2H5']];
+for (const [s,f] of vtests) {
+  const mf=C.toMolfile(C.parseSmiles(s));
+  const got=C.formulaParts(C.parseMolfile(mf)).formula;
+  const wrote=/^ +\S+ +\S+ +\S+ [A-Z][a-z]? +0  0  0  0  0 +[1-9]/m.test(mf);
+  const ok=got===f && wrote;
+  console.log(ok?'OK  ':'FAIL','valence field',s,got);
+  if(!ok) process.exitCode=1;
+}

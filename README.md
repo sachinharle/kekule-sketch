@@ -26,9 +26,11 @@ SMILES and Molfile I/O, 2D layout) is original and written from scratch. It cont
 - [Wedge and hashed bonds](#wedge-and-hashed-bonds)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Limits](#limits)
+- [Benchmarks](#benchmarks)
 - [FAQ](#faq)
 - [Changelog](#changelog)
 - [Contributing](#contributing)
+- [Citing](#citing)
 - [License](#license)
 
 ## Install
@@ -156,6 +158,24 @@ On macOS, use Cmd in place of Ctrl. Single-key shortcuts work in the 2D view, an
 Binary output formats are not supported. Wedge and hashed bonds are drawn and saved, but there is no E/Z or R/S perception, no query atoms/R-groups, no reaction arrows, no selection box.
 Aromatic rings are stored in Kekule form. Layout of large fused or bridged systems is approximate.
 
+## Benchmarks
+Kekule Sketch's chemistry code was tested on 4,991 structures from the public-domain NCI Open Database, with [RDKit](https://www.rdkit.org) as the reference. Full results and method: [bench/RESULTS.md](bench/RESULTS.md) and [bench/README.md](bench/README.md).
+
+| Measure | Result |
+|---|---|
+| Structures read (the rest contain unsupported metals) | 97.9% |
+| Formula and charge agree with RDKit | 100% |
+| Molecular weight within 0.1 g/mol of RDKit | 100% |
+| SMILES and Molfile written, read back by RDKit as the same structure | 100% and >99.9% |
+| 2D layout, median time per molecule | 2.7 ms |
+| 3D check catches a stretched bond or overlapping atoms | 99.7% and 100% |
+
+2D layouts have more atom clashes and bond crossings than RDKit's (7% and 13% of molecules, against under 1%), mostly in crowded ring systems. To run the benchmark yourself (needs Python with RDKit, and Open Babel for the 3D part):
+
+```bash
+npm run bench
+```
+
 ## FAQ
 
 **macOS says "Apple could not verify "Kekule Sketch" is free of malware that may harm your Mac or compromise your privacy".**
@@ -206,6 +226,11 @@ No. Kekule Sketch is a separate project, and all of its chemistry code is writte
 Open an [issue](https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose). For security problems, see [SECURITY.md](SECURITY.md) instead.
 
 ## Changelog
+- **1.0.4** (December 2026)
+  - Molfile export keeps the hydrogen count of radicals and other unusual bracket atoms, such as `[I]` in `Cl[I]Cl`, by writing the valence field; Molfile import reads it
+  - 3D check: sulfones and sulfonic acids (`S(=O)(=O)`) are no longer reported as bad angles; any atom with four partners is treated as tetrahedral
+  - Benchmark against RDKit on 4,991 NCI structures (`npm run bench`), with results in `bench/RESULTS.md`
+  - Citation metadata (`CITATION.cff`, `.zenodo.json`) for a DOI from Zenodo
 - **1.0.3** (December 2026)
   - macOS apps are ad-hoc signed, so macOS no longer reports them as damaged; it asks you to confirm the first launch instead
   - Builds for Intel Macs (`x64`), alongside Apple silicon (`arm64`)
@@ -224,6 +249,9 @@ Open an [issue](https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose)
 
 ## Contributing
 Bug reports, chemistry corrections and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Citing
+If you use Kekule Sketch in research, please cite it. GitHub's **Cite this repository** button (on the right of the repository page) gives APA and BibTeX from [CITATION.cff](CITATION.cff).
 
 ## License
 MIT, see [LICENSE](LICENSE). Open Babel, if you install it, is a separate program under the GPL.

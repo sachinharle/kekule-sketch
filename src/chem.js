@@ -204,8 +204,17 @@
   function toMolfile(mol, name) {
     const L = ['' + (name || 'Structure'), '  KekuleSketch', ''];
     L.push(pad(mol.atoms.length, 3) + pad(mol.bonds.length, 3) + '  0  0  0  0  0  0  0  0999 V2000');
-    for (const a of mol.atoms)
-      L.push(a.x.toFixed(4).padStart(10) + (-a.y).toFixed(4).padStart(10) + (a.z || 0).toFixed(4).padStart(10) + ' ' + a.el.padEnd(3) + ' 0  0  0  0  0  0  0  0  0  0  0  0');
+    mol.atoms.forEach((a, i) => {
+      // Valence field: written only when a bracket atom's hydrogen count differs from the usual one
+      // (radicals such as [I] or [S](=O)=O), so other programs do not add hydrogens to it. 15 means zero.
+      let vvv = 0;
+      if (a.h !== undefined) {
+        const h = a.h; delete a.h; const usual = implicitH(mol, i); a.h = h;
+        const total = bondSum(mol, i) + h, e = EL[a.el], sh = shiftFor(a);
+        if (h !== usual || (e && e[1].length && !e[1].some((v) => v + sh === total))) vvv = total || 15;
+      }
+      L.push(a.x.toFixed(4).padStart(10) + (-a.y).toFixed(4).padStart(10) + (a.z || 0).toFixed(4).padStart(10) + ' ' + a.el.padEnd(3) + ' 0  0  0  0  0' + pad(vvv, 3) + '  0  0  0  0  0  0');
+    });
     for (const b of mol.bonds) L.push(pad(b.a + 1, 3) + pad(b.b + 1, 3) + pad(b.order, 3) + '  ' + (b.stereo === 'wedge' ? '1' : b.stereo === 'hash' ? '6' : '0'));
     const ch = mol.atoms.map((a, i) => [i + 1, a.charge || 0]).filter((c) => c[1]);
     for (let k = 0; k < ch.length; k += 8)
@@ -219,12 +228,14 @@
     const na = parseInt(lines[3].substr(0, 3), 10), nb = parseInt(lines[3].substr(3, 3), 10);
     if (!(na >= 0) || !(nb >= 0)) throw new Error('Bad counts line');
     const mol = newMol();
-    const CODE = [0, 3, 2, 1, 0, -1, -2, -3];
+    const CODE = [0, 3, 2, 1, 0, -1, -2, -3], vals = [];
     for (let k = 0; k < na; k++) {
       const l = lines[4 + k] || '';
       const el = l.substr(31, 3).trim();
       if (!EL[el]) throw new Error('Unsupported element "' + el + '"');
       mol.atoms.push({ el, x: parseFloat(l.substr(0, 10)), y: -parseFloat(l.substr(10, 10)), z: parseFloat(l.substr(20, 10)) || 0, charge: CODE[parseInt(l.substr(36, 3), 10) || 0] || 0 });
+      const vvv = parseInt(l.substr(48, 3), 10);
+      if (vvv > 0) vals.push([k, vvv === 15 ? 0 : vvv]);
     }
     for (let k = 0; k < nb; k++) {
       const l = lines[4 + na + k] || '';
@@ -238,6 +249,7 @@
       }
     }
     if (!kekulize(mol)) mol.warn = 'Aromatic bonds could not be kekulized.';
+    for (const [k, v] of vals) mol.atoms[k].h = Math.max(0, v - bondSum(mol, k));
     if (is3D(mol)) mol.is3d = true; else rescale(mol);
     const a0 = mol.atoms[0];
     if (mol.atoms.length > 1 && mol.atoms.every((a) => Math.abs(a.x - a0.x) + Math.abs(a.y - a0.y) + Math.abs(a.z - a0.z) < 1e-6)) mol.nocoords = true;
