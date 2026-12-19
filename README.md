@@ -15,6 +15,19 @@ SMILES and Molfile I/O, 2D layout) is original and written from scratch. It cont
 
 ![Kekule Sketch showing ibuprofen with a wedge bond at its stereocentre, with the formula, molecular weight, SMILES and the Open Babel panel](docs/screenshot.png)
 
+**Contents**
+
+- [Run](#run)
+- [Open Babel (optional, recommended)](#open-babel-optional-recommended)
+- [Hydrogens, 3D and checking](#hydrogens-3d-and-checking)
+- [Features](#features)
+- [Wedge and hashed bonds](#wedge-and-hashed-bonds)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Limits](#limits)
+- [Changelog](#changelog)
+- [Contributing](#contributing)
+- [License](#license)
+
 ## Run
     npm install
     npm start          # launch the app
