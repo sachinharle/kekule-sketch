@@ -80,23 +80,7 @@ Run `npm test` before you open a pull request. It must pass with no Electron and
 4. The **Release** workflow runs the tests, builds the macOS, Windows and Linux installers, and attaches them to a **draft** release.
 5. Check the draft on the releases page and publish it.
 
-The tag must match the `package.json` version, or the workflow stops before building.
-
-### Signing and notarizing macOS builds
-
-Without any setup, the macOS apps are ad-hoc signed, and macOS asks users to confirm the first launch in **Privacy & Security**. To remove that prompt, sign the apps with an Apple Developer ID and notarize them. The Release workflow does this automatically once these repository secrets are set (**Settings → Secrets and variables → Actions**):
-
-| Secret | Value |
-|---|---|
-| `MAC_CERT_P12_BASE64` | A "Developer ID Application" certificate exported as `.p12`, base64-encoded: `base64 -i cert.p12 \| pbcopy` on macOS, or `base64 -w0 cert.p12` on Linux |
-| `MAC_CERT_PASSWORD` | The password you set when exporting the `.p12` |
-| `APPLE_ID` | The Apple ID email of your Apple Developer account |
-| `APPLE_APP_SPECIFIC_PASSWORD` | An app-specific password from account.apple.com (**Sign-In and Security → App-Specific Passwords**) |
-| `APPLE_TEAM_ID` | Your Team ID, shown under **Membership** in your Apple Developer account |
-
-You need a paid Apple Developer Program membership to create the certificate. With only the two `MAC_CERT_*` secrets, the apps are signed but not notarized, and the workflow shows a warning. With all five, the workflow signs, notarizes and staples the apps, then checks that macOS's Gatekeeper accepts them. The build log shows which mode was used (`macOS signing: adhoc`, `developer-id` or `notarized`).
-
-The signing choice is made in `electron-builder.config.js`. Build installers locally with `npm run dist`, which uses the same file. Windows and Linux builds are not signed.
+The tag must match the `package.json` version, or the workflow stops before building. The macOS apps are ad-hoc signed, which is free, so macOS asks users to confirm the first launch once; the Windows and Linux installers are not signed. There is no paid Apple or Windows signing.
 
 ## License
 
