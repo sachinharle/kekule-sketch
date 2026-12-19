@@ -7,19 +7,21 @@
 [![License: MIT](https://img.shields.io/github/license/sachinmitwpu/kekule-sketch)](LICENSE)
 [![Electron](https://img.shields.io/github/package-json/dependency-version/sachinmitwpu/kekule-sketch/dev/electron?logo=electron&label=electron)](https://www.electronjs.org/)
 [![Platforms: macOS (Apple silicon, Intel), Windows, Linux](https://img.shields.io/badge/platform-macOS%20%28Apple%20silicon%20%26%20Intel%29%20%7C%20Windows%20%7C%20Linux-blue)](#install)
-[![Open Babel: needed for file conversion](https://img.shields.io/badge/Open%20Babel-needed%20for%20file%20conversion-orange)](#open-babel)
+[![RDKit: built in](https://img.shields.io/badge/RDKit-built%20in-brightgreen)](#file-formats-and-3d)
 [![Last commit](https://img.shields.io/github/last-commit/sachinmitwpu/kekule-sketch)](https://github.com/sachinmitwpu/kekule-sketch/commits/main)
 [![Stars](https://img.shields.io/github/stars/sachinmitwpu/kekule-sketch?style=social)](https://github.com/sachinmitwpu/kekule-sketch/stargazers)
 
-A desktop chemical structure editor built with Electron. All chemistry code (valence rules, formula/mass,
-SMILES and Molfile I/O, 2D layout) is original and written from scratch. It contains no code from any other editor.
+A desktop chemical structure editor built with Electron. Its drawing and chemistry code (valence rules, formula/mass,
+SMILES and Molfile I/O, 2D layout, the 3D check) is original and written from scratch, with no code from any other editor.
+File conversion and 3D structures come from [RDKit](https://www.rdkit.org), which is built into the app, so there is
+nothing else to install.
 
-![Kekule Sketch showing ibuprofen with a wedge bond at its stereocentre, with the formula, molecular weight, SMILES and the Open Babel panel](docs/screenshot.png)
+![Kekule Sketch showing ibuprofen with a wedge bond at its stereocentre, with the formula, molecular weight, SMILES and the file formats panel](docs/screenshot.png)
 
 **Contents**
 
 - [Install](#install)
-- [Open Babel](#open-babel)
+- [File formats and 3D](#file-formats-and-3d)
 - [Run from source](#run-from-source)
 - [Hydrogens, 3D and checking](#hydrogens-3d-and-checking)
 - [Features](#features)
@@ -49,43 +51,38 @@ The installers are not signed with a paid developer certificate, so your compute
 - **Windows:** run the installer. If you see "Windows protected your PC", click **More info**, then **Run anyway**.
 - **Linux:** make the AppImage executable and run it: `chmod +x Kekule.Sketch-*.AppImage`, then `./Kekule.Sketch-*.AppImage`.
 
-Then install Open Babel (below) to work with structure files.
+## File formats and 3D
+File conversion, **Generate 3D** and force-field energies use [RDKit](https://www.rdkit.org), built into the app as
+WebAssembly. Nothing else needs installing, and it works the same on every system.
 
-## Open Babel
-Open Babel is needed to open, save and convert structure files. Without it, the app only reads and writes SMILES and Molfile/SDF (V2000).
-Install Open Babel 3.x separately:
-
-| System | How to install |
+| | Formats |
 |---|---|
-| macOS | `brew install open-babel` (with [Homebrew](https://brew.sh)) |
-| Ubuntu or Debian | `sudo apt install openbabel` |
-| Fedora | `sudo dnf install openbabel` |
-| Windows | Run the Windows installer from the [Open Babel releases page](https://github.com/openbabel/openbabel/releases) and keep the default folder |
-| Any system with conda | `conda install -c conda-forge openbabel` |
+| Open | Molfile (V2000 and V3000), SD file (first structure), SMILES, PDB, Mol2, InChI |
+| Export | Molfile V2000 and V3000, SD file, SMILES, CXSMILES, InChI, InChIKey, PDB, XYZ, CML, and PNG images |
 
-Then restart Kekule Sketch, or click **Check again** in its Open Babel panel. The app finds `obabel` on your PATH and in the usual install folders; if it still says Open Babel is not found, click **Set path** and choose the `obabel` program (`obabel.exe` on Windows).
-The app runs `obabel` as a separate program, so Open Babel's GPL license applies to it, not to this app's code.
+- **Generate 3D** uses RDKit's ETKDGv3 method, then minimizes the structure with the MMFF94 force field (UFF for
+  elements MMFF94 does not cover). The same drawing always gives the same 3D structure.
+- **Add H** on a 3D structure places the hydrogens in 3D.
+- The 3D check shows the structure's MMFF94 (or UFF) energy.
 
-With Open Babel you get:
-- **Open** any format Open Babel can read
-- **Export** to every format your Open Babel build can write (SDF, MOL2, PDB, XYZ, CML, InChI, InChIKey, canonical SMILES and more)
-- **Generate 3D** (`--gen3d`, plus optional MMFF94 minimization) and **Add H** on a 3D structure (`-h`)
-- An MMFF94 energy line in the 3D check, if `obenergy` is installed alongside
+RDKit's official WebAssembly build has no 3D support, so the app uses its own build of RDKit from the official
+source, with 3D switched on: see [tools/rdkit-wasm](tools/rdkit-wasm). RDKit is under the BSD license; its licence and
+those of the libraries built into it are in `src/vendor/rdkit/`.
 
 ## Run from source
     npm install
     npm start          # launch the app
-    npm test           # core, 3D check, Open Babel plumbing and wedge/hash bond tests (no Electron or Open Babel needed)
+    npm test           # core, 3D check, RDKit and wedge/hash bond tests (no Electron needed)
     npm run dist       # build an installer for your OS (electron-builder)
 
 ## Hydrogens, 3D and checking
 - **Add H / Remove H** work on the 2D drawing with built-in code (hydrogens are placed in free space around each atom).
-- **Generate 3D** sends the drawing to Open Babel and opens the result in the **3D** view (drag to rotate, scroll to zoom).
+- **Generate 3D** builds a 3D structure with RDKit (ETKDGv3, then MMFF94) and opens it in the **3D** view (drag to rotate, scroll to zoom).
 - **Check 3D** runs built-in checks: overlapping atoms, bond lengths against covalent radii, angles, planarity of double-bonded
   centres, missing hydrogens, and close non-bonded contacts. Click a finding to highlight the atoms in the 3D view.
-  Open Babel does not do this check; it is this app's own code and uses rule-of-thumb thresholds, not a force-field validation.
+  The check is this app's own code and uses rule-of-thumb thresholds, not a force-field validation.
 
-![The 3D view showing ibuprofen generated with Open Babel, with the 3D check passed and its MMFF94 energy](docs/screenshot-3d.png)
+![The 3D view showing ibuprofen generated with RDKit, with the 3D check passed and its MMFF94 energy](docs/screenshot-3d.png)
 
 ## Features
 - Canvas: single/double/triple bonds, wedge and hashed stereo bonds, atoms (C N O S P F Cl Br I H), rings (3-7, benzene), charges, eraser, move, pan, zoom
@@ -117,7 +114,7 @@ On macOS, use Cmd in place of Ctrl. Single-key shortcuts work in the 2D view, an
 | Ctrl+L | Clean up the 2D layout |
 | Ctrl+0 | Fit the structure to the window |
 | Ctrl+H | Add hydrogens |
-| Ctrl+3 | Generate 3D (Open Babel) |
+| Ctrl+3 | Generate 3D |
 | Ctrl+Shift+3 | Check the 3D structure |
 
 **Tools**
@@ -155,11 +152,12 @@ On macOS, use Cmd in place of Ctrl. Single-key shortcuts work in the 2D view, an
 | Drag | Draw with the current tool | Rotate |
 
 ## Limits
-Binary output formats are not supported. Wedge and hashed bonds are drawn and saved, but there is no E/Z or R/S perception, no query atoms/R-groups, no reaction arrows, no selection box.
+Binary formats (such as ChemDraw CDX) are not supported, and XYZ files can be saved but not opened. Wedge and hashed bonds are drawn and saved, but there is no E/Z or R/S perception, no query atoms/R-groups, no reaction arrows, no selection box.
 Aromatic rings are stored in Kekule form. Layout of large fused or bridged systems is approximate.
 
 ## Benchmarks
-Kekule Sketch's chemistry code was tested on 4,991 structures from the public-domain NCI Open Database, with [RDKit](https://www.rdkit.org) as the reference. Full results and method: [bench/RESULTS.md](bench/RESULTS.md) and [bench/README.md](bench/README.md).
+Tested on 4,991 structures from the public-domain NCI Open Database, with native RDKit as the reference, and Open Babel
+for comparison. Full results and method: [bench/RESULTS.md](bench/RESULTS.md) and [bench/README.md](bench/README.md).
 
 | Measure | Result |
 |---|---|
@@ -167,10 +165,16 @@ Kekule Sketch's chemistry code was tested on 4,991 structures from the public-do
 | Formula and charge agree with RDKit | 100% |
 | Molecular weight within 0.1 g/mol of RDKit | 100% |
 | SMILES and Molfile written, read back by RDKit as the same structure | 100% and >99.9% |
+| SD file and Molfile V3000 round trips; InChI identical to native RDKit's | >99.9% each |
+| Generate 3D succeeded, with the bonds and charges unchanged | 300 of 300 |
+| 3D structures that pass the app's 3D check: RDKit (now) and Open Babel (before 1.0.4) | 299 and about 292 of 300 |
+| Generate 3D, median time per molecule: RDKit and Open Babel | 15 ms and about 95 ms |
+| 3D check catches a stretched bond or overlapping atoms | 100% each |
 | 2D layout, median time per molecule | 2.7 ms |
-| 3D check catches a stretched bond or overlapping atoms | 99.7% and 100% |
 
-2D layouts have more atom clashes and bond crossings than RDKit's (7% and 13% of molecules, against under 1%), mostly in crowded ring systems. To run the benchmark yourself (needs Python with RDKit, and Open Babel for the 3D part):
+2D layouts have more atom clashes and bond crossings than RDKit's (7% and 13% of molecules, against under 1%), mostly
+in crowded ring systems. To run the benchmark yourself (needs Python with RDKit; Open Babel is used for the comparison
+if it is installed):
 
 ```bash
 npm run bench
@@ -195,14 +199,12 @@ Make it executable, then run it: `chmod +x Kekule.Sketch-*.AppImage`, then `./Ke
 **Is there a build for Intel Macs?**
 Yes, from version 1.0.3: download the file ending in `-x64.dmg`. For 1.0.2 and earlier, run the app from source (see [Run from source](#run-from-source)).
 
-**Do I need Open Babel?**
-Yes, to work with structure files: Open Babel opens, saves and converts every format other than SMILES and Molfile/SDF (V2000), and it powers **Generate 3D**. Drawing, formula and mass, valence warnings, hydrogens, PNG export and the 3D check work without it. See [Open Babel](#open-babel) for how to install it.
-
-**Open Babel is installed, but the app says it is not found.**
-The app looks for `obabel` on your PATH and in `/opt/homebrew/bin`, `/usr/local/bin`, `/usr/bin`, `/opt/local/bin` and `/snap/bin`. On Windows it also checks `C:\Program Files\OpenBabel-3.1.1`. If yours is elsewhere, click **Set path** in the Open Babel panel and choose the `obabel` program (`obabel.exe` on Windows). The app remembers it.
+**Do I need to install Open Babel or RDKit?**
+No. From version 1.0.4, RDKit is built into the app and handles file conversion and 3D. Versions 1.0.3 and earlier
+needed Open Babel installed separately.
 
 **Which file formats can I open and save?**
-Without Open Babel: SMILES and Molfile/SDF (V2000), plus PNG export. With Open Babel: any text format your Open Babel build can read or write, such as MOL2, PDB, XYZ, CML and InChI. Binary formats are not supported.
+See [File formats and 3D](#file-formats-and-3d). Binary formats are not supported.
 
 **My SDF file has several molecules, but only one appears.**
 The app opens the first molecule in an SDF file.
@@ -213,8 +215,12 @@ Rings are stored and drawn in Kekulé form. Aromatic SMILES such as `c1ccccc1` a
 **Does the app assign R/S or E/Z?**
 No. You can draw wedge and hashed bonds, and they are saved in Molfiles, but the app does not work out stereo labels from them.
 
-**Why does Generate 3D give slightly different results each time?**
-Open Babel builds the 3D structure with some randomness, so coordinates and the MMFF94 energy can differ a little between runs.
+**Does Generate 3D give the same result each time?**
+Yes. RDKit's 3D method is random, but the app always uses the same random seed, so the same drawing gives the same
+structure. If a structure looks wrong, try **Clean up** or redraw part of it and generate again.
+
+**Why does the InChI include E/Z (`/b`) for my double bonds?**
+A 2D drawing fixes which side of a double bond each group is on, so the InChI describes the double bond as drawn.
 
 **The 3D check passed. Does that mean the structure is correct?**
 Not necessarily. The check catches common problems such as overlapping atoms, odd bond lengths and angles, and missing hydrogens, using rule-of-thumb limits. It is not a force-field or quantum-chemistry validation.
@@ -227,9 +233,11 @@ Open an [issue](https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose)
 
 ## Changelog
 - **1.0.4** (December 2026)
+  - RDKit replaces Open Babel and is built into the app, so there is nothing else to install. It handles file conversion (Molfile V2000/V3000, SDF, SMILES, CXSMILES, InChI, InChIKey, PDB, CML; Mol2 to open, XYZ to save), Generate 3D (ETKDGv3, then MMFF94 or UFF; the same drawing always gives the same structure), hydrogens added in 3D, and the energy in the 3D check
+  - Generate 3D places the ions of a salt side by side instead of on top of each other
   - Molfile export keeps the hydrogen count of radicals and other unusual bracket atoms, such as `[I]` in `Cl[I]Cl`, by writing the valence field; Molfile import reads it
   - 3D check: sulfones and sulfonic acids (`S(=O)(=O)`) are no longer reported as bad angles; any atom with four partners is treated as tetrahedral
-  - Benchmark against RDKit on 4,991 NCI structures (`npm run bench`), with results in `bench/RESULTS.md`
+  - Benchmark against native RDKit on 4,991 NCI structures (`npm run bench`), with results in `bench/RESULTS.md`
   - Citation metadata (`CITATION.cff`, `.zenodo.json`) for a DOI from Zenodo
 - **1.0.3** (December 2026)
   - macOS apps are ad-hoc signed, so macOS no longer reports them as damaged; it asks you to confirm the first launch instead
@@ -254,4 +262,4 @@ Bug reports, chemistry corrections and pull requests are welcome. See [CONTRIBUT
 If you use Kekule Sketch in research, please cite it. GitHub's **Cite this repository** button (on the right of the repository page) gives APA and BibTeX from [CITATION.cff](CITATION.cff).
 
 ## License
-MIT, see [LICENSE](LICENSE). Open Babel, if you install it, is a separate program under the GPL.
+MIT, see [LICENSE](LICENSE). The app includes RDKit (BSD 3-Clause) and the libraries built into it (InChI, RingDecomposerLib, Boost, zlib, Emscripten), each under its own permissive licence: see `src/vendor/rdkit/THIRD-PARTY-NOTICES.txt`.

@@ -7,7 +7,7 @@
   let tool = { type: 'bond', order: 1, el: 'C', n: 6, arom: false };
   let hover = null, drag = null, hist = [JSON.stringify(mol)], hp = 0;
   let mol3 = null, mode = '2d', stale3 = false, flagged = { atoms: new Set(), bonds: new Set() };
-  let rot = { yaw: 0.6, pitch: -0.35 }, zoom3 = 1, rdrag = null, babel = { found: false }, readable = new Set();
+  let rot = { yaw: 0.6, pitch: -0.35 }, zoom3 = 1, rdrag = null, rdk = { found: false };
   const cur = () => (mode === '3d' && mol3 ? mol3 : mol);
 
   const COLORS = { C: '#17202b', N: '#2447c9', O: '#cc2f29', S: '#a77c00', P: '#c46a00', F: '#23904a', Cl: '#23904a', Br: '#9a3a22', I: '#7a3fb5', H: '#5d6b78', B: '#b0613a' };
@@ -349,20 +349,21 @@
       mol3 = m; setMode('2d', true); setMol(flat, true); stale3 = false; setMode('3d'); runCheck();
     } else { mol3 = null; setMode('2d', true); setMol(m, true); }
   }
-  async function importViaBabel(f) {
-    if (!babel.found) { babelMsg('Reading .' + f.ext + ' files needs Open Babel. Install it, then use "Set path" or "Check again".', true); return; }
-    status('Converting with Open Babel...');
-    const r = await window.api.babelConvert({ text: f.text, inFmt: f.ext || 'mol', outFmt: 'mol', args: [] });
-    if (!r.ok) { babelMsg('Open Babel could not read ' + f.name + ': ' + r.error, true); return; }
+  async function importViaRDKit(f) {
+    if (!rdk.found) { rdkMsg('RDKit did not start, so .' + f.ext + ' files cannot be read.', true); return; }
+    status('Reading with RDKit...');
+    const r = await window.api.rdkitConvert({ text: f.text, inFmt: f.ext || 'mol', outFmt: 'mol' });
+    if (!r.ok) { rdkMsg('Could not read ' + f.name + ': ' + r.error, true); status('Could not read ' + f.name); return; }
     importText(f.name.replace(/\.[^.]*$/, '') + '.mol', r.text);
   }
   const cmds = {
     new() { if (mol.atoms.length && !confirm('Clear the canvas?')) return; mol3 = null; setMode('2d', true); mol = C.newMol(); showErr(''); commit(); fitView(); },
     async open() {
       const f = await window.api.open(); if (!f) return;
-      if (['mol', 'sdf', 'smi', 'smiles', 'txt'].includes(f.ext) && importText(f.name, f.text)) return;
-      if (f.ext === 'mol' || f.ext === 'smi' || f.ext === 'smiles') return;
-      await importViaBabel(f);
+      // The built-in readers first; RDKit for other formats, and for Molfiles the built-in reader cannot read (V3000)
+      if (['mol', 'sdf', 'sd', 'smi', 'smiles', 'txt'].includes(f.ext) && importText(f.name, f.text)) return;
+      if (['smi', 'smiles', 'txt'].includes(f.ext)) return;
+      await importViaRDKit(f);
     },
     async save() { const M = cur(); if (M.atoms.length && await window.api.save('structure.mol', C.toMolfile(M), 'mol', 'Molfile')) status('Saved'); },
     async png() {
@@ -389,75 +390,80 @@
     catch (e) { showErr(e.message); }
   };
   $('smiles').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('loadSmiles').click(); });
-  $('loadMol').onclick = () => { try { const m = C.parseMolfile($('molfile').value); showErr(m.warn || ''); delete m.warn; adopt(m); } catch (e) { showErr(e.message); } };
+  $('loadMol').onclick = async () => {
+    const text = $('molfile').value;
+    try { const m = C.parseMolfile(text); showErr(m.warn || ''); delete m.warn; adopt(m); return; } catch (e) { showErr(e.message); if (!/V3000/.test(e.message) || !rdk.found) return; }
+    const r = await window.api.rdkitConvert({ text, inFmt: 'mol', outFmt: 'mol' }); // V3000: let RDKit convert it to V2000
+    if (!r.ok) { showErr(r.error); return; }
+    try { const m = C.parseMolfile(r.text); showErr(m.warn || ''); delete m.warn; adopt(m); } catch (e) { showErr(e.message); }
+  };
   const copy = (id, label) => () => { navigator.clipboard.writeText($(id).value).then(() => status(label + ' copied')); };
   $('copySmiles').onclick = copy('smiles', 'SMILES'); $('copyMol').onclick = copy('molfile', 'Molfile');
 
 
-  /* ---------- Open Babel integration ---------- */
-  function babelMsg(t, bad) { const el = $('babelMsg'); el.textContent = t || ''; el.className = 'note' + (bad ? ' bad' : ''); }
-  const NATIVE = [['mol', 'MDL Molfile (built in)'], ['smi', 'SMILES (built in)']];
-  async function babelInit() {
-    babel = await window.api.babelStatus();
-    const st = $('babelStatus');
-    if (babel.found) {
-      st.textContent = 'Open Babel ' + babel.version + ' found'; st.className = 'note ok';
-      const f = await window.api.babelFormats(); readable = new Set(f.read.map((x) => x[0]));
-      fillFormats(f.write);
+  /* ---------- RDKit (bundled): file formats, 3D, energies ---------- */
+  function rdkMsg(t, bad) { const el = $('rdkMsg'); el.textContent = t || ''; el.className = 'note' + (bad ? ' bad' : ''); }
+  const NATIVE = [['mol', 'MDL Molfile (built in)', 'mol'], ['smi', 'SMILES (built in)', 'smi']];
+  let writeFormats = NATIVE;
+  async function rdkInit() {
+    const st = $('rdkStatus'), r = await window.api.rdkitStatus();
+    if (r && r.found) {
+      rdk = r; st.textContent = 'RDKit ' + r.version + ' (built in)'; st.className = 'note ok';
+      fillFormats(r.write);
     } else {
-      st.textContent = 'Open Babel not found. Install it (openbabel.org), then press Set path or Check again. Built-in export still works for Molfile and SMILES.'; st.className = 'note bad';
+      rdk = { found: false }; st.textContent = 'RDKit did not start' + (r && r.error ? ': ' + r.error : '') + '. Molfile and SMILES still work.'; st.className = 'note bad';
       fillFormats([]);
     }
   }
   function fillFormats(list) {
     const sel = $('fmt'), keep = sel.value; sel.innerHTML = '';
-    const all = NATIVE.concat(list.filter((f) => f[0] !== 'mol' && f[0] !== 'smi'));
-    all.forEach(([code, desc]) => { const o = document.createElement('option'); o.value = code; o.textContent = code + ': ' + desc; sel.appendChild(o); });
-    if (keep && all.some((f) => f[0] === keep)) sel.value = keep;
+    writeFormats = NATIVE.concat(list.filter((f) => f[0] !== 'mol' && f[0] !== 'smi'));
+    writeFormats.forEach(([code, desc]) => { const o = document.createElement('option'); o.value = code; o.textContent = code + ': ' + desc; sel.appendChild(o); });
+    if (keep && writeFormats.some((f) => f[0] === keep)) sel.value = keep;
   }
   async function exportAs() {
     const M = cur(); if (!M.atoms.length) { status('Nothing to export'); return; }
-    const fmt = $('fmt').value || 'mol'; let out;
+    const fmt = $('fmt').value || 'mol', info = writeFormats.find((f) => f[0] === fmt) || [fmt, fmt, fmt], ext = info[2] || fmt; let out;
     if (fmt === 'mol') out = C.toMolfile(M);
     else if (fmt === 'smi') out = C.toSmiles(M) + '\n';
     else {
-      if (!babel.found) { babelMsg('Open Babel is needed for .' + fmt + ' export.', true); return; }
-      status('Converting with Open Babel...');
-      const r = await window.api.babelConvert({ text: C.toMolfile(M), inFmt: 'mol', outFmt: fmt, args: [] });
-      if (!r.ok) { babelMsg('Export failed: ' + r.error, true); status('Export failed'); return; }
+      if (!rdk.found) { rdkMsg('RDKit did not start, so ' + fmt + ' export is not available.', true); return; }
+      status('Converting with RDKit...');
+      const r = await window.api.rdkitConvert({ text: C.toMolfile(M), inFmt: 'mol', outFmt: fmt });
+      if (!r.ok) { rdkMsg('Export failed: ' + r.error, true); status('Export failed'); return; }
       out = r.text;
     }
-    const flat = !C.is3D(M) && ['xyz', 'pdb', 'pdbqt', 'mol2', 'mopin', 'gamin'].includes(fmt);
-    if (await window.api.save('structure.' + fmt, out, fmt, fmt.toUpperCase() + ' file')) {
-      babelMsg('Exported .' + fmt + (flat ? '. Note: coordinates are flat (2D). Use Generate 3D first for real 3D coordinates.' : ''), false); status('Exported .' + fmt);
+    const flat = !C.is3D(M) && ['xyz', 'pdb'].includes(fmt);
+    if (await window.api.save('structure.' + ext, out, ext, info[1])) {
+      rdkMsg('Exported ' + info[1] + (flat ? '. Note: coordinates are flat (2D). Use Generate 3D first for real 3D coordinates.' : ''), false); status('Exported ' + fmt);
     }
   }
   function addH() {
     if (mode === '3d' && mol3) {
-      if (!babel.found) { babelMsg('Adding hydrogens to a 3D structure needs Open Babel (it places them in 3D).', true); return Promise.resolve(); }
-      return window.api.babelConvert({ text: C.toMolfile(mol3), inFmt: 'mol', outFmt: 'mol', args: ['-h'] }).then((r) => {
-        if (!r.ok) { babelMsg('Open Babel: ' + r.error, true); return; }
+      if (!rdk.found) { rdkMsg('RDKit did not start, so hydrogens cannot be placed in 3D.', true); return Promise.resolve(); }
+      return window.api.rdkitAddHs3d(C.toMolfile(mol3)).then((r) => {
+        if (!r.ok) { rdkMsg('RDKit: ' + r.error, true); return; }
         const m = C.parseMolfile(r.text), n = m.atoms.length - mol3.atoms.length; delete m.warn;
-        mol3 = m; flagged = { atoms: new Set(), bonds: new Set() }; refresh(); babelMsg(n + ' hydrogen(s) added in 3D.'); runCheck();
+        mol3 = m; flagged = { atoms: new Set(), bonds: new Set() }; refresh(); rdkMsg(n + ' hydrogen(s) added in 3D.'); runCheck();
       });
     }
     const n = C.addHydrogens(mol); commit(); if (n) fitView(); status(n ? n + ' hydrogen(s) added' : 'No hydrogens to add');
     return Promise.resolve();
   }
   function removeH() {
-    if (mode === '3d' && mol3) { const n = C.removeHydrogens(mol3); flagged = { atoms: new Set(), bonds: new Set() }; refresh(); babelMsg(n + ' hydrogen(s) removed.'); return; }
+    if (mode === '3d' && mol3) { const n = C.removeHydrogens(mol3); flagged = { atoms: new Set(), bonds: new Set() }; refresh(); rdkMsg(n + ' hydrogen(s) removed.'); return; }
     const n = C.removeHydrogens(mol); commit(); status(n ? n + ' hydrogen(s) removed' : 'No explicit hydrogens to remove');
   }
   async function gen3D() {
     if (!mol.atoms.length) { status('Draw a structure first'); return; }
-    if (!babel.found) { babelMsg('Generate 3D needs Open Babel. Install it, then press Set path or Check again.', true); return; }
-    status('Generating 3D structure...'); babelMsg('Working...');
-    const args = ['--gen3d']; if ($('minimize').checked) args.push('--minimize', '--ff', 'MMFF94', '--steps', '500');
-    const r = await window.api.babelConvert({ text: C.toMolfile(mol), inFmt: 'mol', outFmt: 'mol', args });
-    if (!r.ok) { babelMsg('3D generation failed: ' + r.error, true); status('3D generation failed'); return; }
-    let m; try { m = C.parseMolfile(r.text); } catch (e) { babelMsg('Could not read Open Babel output: ' + e.message, true); return; }
-    if (!C.is3D(m)) { babelMsg('Open Babel returned flat coordinates. Check the structure for errors and try again.', true); return; }
-    delete m.warn; mol3 = m; stale3 = false; setMode('3d'); babelMsg('3D structure generated (' + m.atoms.length + ' atoms).'); await runCheck();
+    if (!rdk.found) { rdkMsg('RDKit did not start, so 3D structures cannot be generated.', true); return; }
+    status('Generating 3D structure...'); rdkMsg('Working...');
+    const r = await window.api.rdkitGen3d(C.toMolfile(mol), { minimize: $('minimize').checked });
+    if (!r.ok) { rdkMsg('3D generation failed: ' + r.error, true); status('3D generation failed'); return; }
+    let m; try { m = C.parseMolfile(r.text); } catch (e) { rdkMsg('Could not read RDKit output: ' + e.message, true); return; }
+    if (!C.is3D(m)) { rdkMsg('RDKit returned flat coordinates. Check the structure for errors and try again.', true); return; }
+    const how = r.minimizedWith && r.minimizedWith !== 'none' ? ', minimized with ' + r.minimizedWith : '';
+    delete m.warn; mol3 = m; stale3 = false; setMode('3d'); rdkMsg('3D structure generated with RDKit ETKDG (' + m.atoms.length + ' atoms' + how + ').'); status('3D structure generated'); await runCheck();
   }
   async function runCheck() {
     const box = $('checks'), sum = $('checkSummary'); box.innerHTML = '';
@@ -471,9 +477,9 @@
       const b = document.createElement('button'); b.className = 'item ' + it.level; b.textContent = it.msg;
       b.onclick = () => { flagged = { atoms: new Set(it.atoms), bonds: new Set(it.bonds) }; render(); }; box.appendChild(b);
     });
-    if (babel.found) {
-      const e = await window.api.babelEnergy(C.toMolfile(mol3));
-      if (e) { const b = document.createElement('div'); b.className = 'item ok'; b.textContent = 'MMFF94 energy: ' + e.value.toFixed(2) + ' ' + e.unit; box.appendChild(b); }
+    if (rdk.found) {
+      const e = await window.api.rdkitEnergy(C.toMolfile(mol3));
+      if (e && e.ok) { const b = document.createElement('div'); b.className = 'item ok'; b.textContent = e.forcefield + ' energy: ' + e.energy.toFixed(2) + ' ' + e.unit; box.appendChild(b); }
     }
     if (mode !== '3d') setMode('3d'); else render();
   }
@@ -537,10 +543,8 @@
   });
   window.addEventListener('mouseup', () => { rdrag = null; });
   $('exportBtn').onclick = exportAs;
-  $('babelPath').onclick = async () => { const i = await window.api.babelSetPath(); if (i && i.found) await babelInit(); else babelMsg('That file did not respond like Open Babel.', true); };
-  $('babelRetry').onclick = babelInit;
 
   window.addEventListener('resize', resize);
   new ResizeObserver(resize).observe(cv);
-  resize(); fitView(); refresh(); babelInit();
+  resize(); fitView(); refresh(); rdkInit();
 })();

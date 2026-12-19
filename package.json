@@ -11,7 +11,7 @@
     "molecular-drawing",
     "smiles",
     "molfile",
-    "openbabel",
+    "rdkit",
     "electron",
     "stereochemistry",
     "3d-molecules"
@@ -28,7 +28,7 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node test.js && node test3d.js && node testbabel.js && node src/testwedge.js",
+    "test": "node test.js && node test3d.js && node testrdkit.js && node src/testwedge.js",
     "dist": "electron-builder",
     "bench": "python3 bench/run_benchmark.py"
   },

@@ -18,3 +18,4 @@ checks/
 investigation.cany/
 .claude/
 __pycache__/
+tools/rdkit-wasm/work/

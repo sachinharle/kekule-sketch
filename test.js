@@ -38,3 +38,7 @@ for (const [s,f] of vtests) {
   console.log(ok?'OK  ':'FAIL','valence field',s,got);
   if(!ok) process.exitCode=1;
 }
+
+// A V3000 Molfile is refused clearly by the built-in reader (the app then passes it to RDKit), not read as empty
+require("assert").throws(()=>C.parseMolfile('\n  RDKit\n\n  0  0  0  0  0  0  0  0  0  0999 V3000\nM  V30 BEGIN CTAB\nM  V30 COUNTS 1 0 0 0 0\nM  END\n'), /V3000/);
+console.log('OK   V3000 Molfile refused by the built-in reader');

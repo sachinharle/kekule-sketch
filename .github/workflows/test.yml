@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
-      # The tests use only Node built-ins and the bundled fake obabel script,
+      # The tests use only Node built-ins and the bundled RDKit (src/vendor/rdkit),
       # so no npm install is needed (it would only download Electron).
       - name: Run tests
         run: npm test

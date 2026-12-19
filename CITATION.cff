@@ -5,9 +5,10 @@ title: "Kekule Sketch"
 abstract: >-
   Kekule Sketch is a desktop chemical structure editor built with Electron. You can
   draw molecules, read and write SMILES and Molfiles, draw wedge and hashed stereo
-  bonds, see the formula and mass, and add hydrogens. With Open Babel installed it
-  also converts file formats and generates and checks 3D structures. Its chemistry
-  code is a clean-room implementation.
+  bonds, see the formula and mass, and add hydrogens. A built-in copy of RDKit
+  (WebAssembly) converts file formats and generates 3D structures (ETKDGv3 and
+  MMFF94), which the app's own 3D check then reviews. Its own chemistry code is a
+  clean-room implementation.
 authors:
   - alias: sachinharle
     website: "https://github.com/sachinharle"
@@ -25,5 +26,6 @@ keywords:
   - SMILES
   - Molfile
   - stereochemistry
-  - Open Babel
+  - RDKit
+  - 3D structure
   - Electron

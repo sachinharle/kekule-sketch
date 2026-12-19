@@ -55,11 +55,6 @@ body:
         - Linux
     validations:
       required: true
-  - type: input
-    id: openbabel
-    attributes:
-      label: Open Babel version
-      description: Shown in the app's Open Babel panel, or run `obabel -V`. Write "not installed" if you don't use it.
   - type: textarea
     id: extra
     attributes:

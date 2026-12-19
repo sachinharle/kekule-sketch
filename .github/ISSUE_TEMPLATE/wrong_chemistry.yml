@@ -27,7 +27,7 @@ body:
         - Add H or Remove H
         - 2D layout (Clean up)
         - 3D check
-        - Open Babel conversion or Generate 3D
+        - File conversion or Generate 3D (RDKit)
         - Something else
     validations:
       required: true

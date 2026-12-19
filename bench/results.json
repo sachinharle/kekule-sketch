@@ -54,114 +54,156 @@
   },
   "timing_ms": {
     "t_parse": {
-      "median": 0.006156,
-      "p95": 0.013794,
-      "max": 0.337446
+      "median": 0.005743,
+      "p95": 0.011842,
+      "max": 0.408255
     },
     "t_layout": {
-      "median": 2.71682,
-      "p95": 10.536969,
-      "max": 222.343301
+      "median": 2.614923,
+      "p95": 10.35332,
+      "max": 211.412852
     },
     "t_smiles": {
-      "median": 0.014721,
-      "p95": 0.031673,
-      "max": 0.201861
+      "median": 0.013999,
+      "p95": 0.028237,
+      "max": 0.249188
     },
     "t_molfile": {
-      "median": 0.016021,
-      "p95": 0.035396,
-      "max": 0.26412
+      "median": 0.015181,
+      "p95": 0.031444,
+      "max": 0.286914
     },
     "t_molfile_in": {
-      "median": 0.013992,
-      "p95": 0.031806,
-      "max": 0.270963
+      "median": 0.013401,
+      "p95": 0.030447,
+      "max": 0.276027
     }
   },
-  "total2D_ms": 20370.821261,
+  "total2D_ms": 19827.209986,
+  "formats": {
+    "sdf": {
+      "n": 4887,
+      "same": 4886
+    },
+    "mol3000": {
+      "n": 4887,
+      "same": 4886
+    }
+  },
+  "inchi": {
+    "n": 4887,
+    "same_as_native": 4885
+  },
+  "gen3d": {
+    "n": 300,
+    "ok": 300,
+    "same_structure": 300,
+    "same_coords": 234,
+    "energy_match": 291,
+    "mmff": 292,
+    "uff": 4,
+    "pdb_same": 299
+  },
+  "gen3d_energy_diff_when_coords_differ": {
+    "n": 64,
+    "median": 0.02145117953971365,
+    "within_1": 55,
+    "app_lower": 3
+  },
+  "inchi_structure_same_as_smiles": 4885,
+  "gen3d_rmsd": {
+    "median": 5.438266511937302e-05,
+    "p95": 0.4617388847839674,
+    "max": 4.779072032064489
+  },
+  "gen3d_time_ms": {
+    "median": 15.084512,
+    "p95": 114.368582,
+    "max": 323.874805
+  },
+  "obabel_time_ms": {
+    "median": 95.70737100011684,
+    "p95": 138.99837600001774,
+    "max": 209.9961330000042
+  },
   "check3d": {
     "clean": {
       "n": 300,
-      "with_errors": 7,
-      "with_warnings": 20
+      "with_errors": 1,
+      "with_warnings": 13
     },
     "stretched": {
       "n": 300,
-      "with_errors": 299,
-      "with_warnings": 133
+      "with_errors": 300,
+      "with_warnings": 143
     },
     "overlap": {
       "n": 300,
       "with_errors": 300,
-      "with_warnings": 250
+      "with_warnings": 253
+    },
+    "obabel": {
+      "n": 300,
+      "with_errors": 7,
+      "with_warnings": 19,
+      "failed": 0
     }
   },
-  "check3d_clean_error_kinds": {
-    "Bond": 10,
-    "Angle": 6,
-    "Close": 4
-  },
   "examples": {
+    "gen3d_fail": [],
+    "gen3d_structure_changed": [],
+    "pdb_fail": [
+      "1372"
+    ],
+    "format_fail": {
+      "sdf": [
+        "2033"
+      ],
+      "mol3000": [
+        "2033"
+      ]
+    },
+    "inchi_mismatch": [
+      {
+        "id": "2033",
+        "smiles": "C12C3=C4C5=C1[Fe]23456789C%10C6=C7C8=C9%10",
+        "app": "Cannot process coordinates on line 5",
+        "native": null
+      },
+      {
+        "id": "3432",
+        "smiles": "CN(C)C[C-]12C3=C4C5=C1[Fe++]23456789[C-]%10C6=C7C8=C9%10",
+        "app": "InChI could not be generated: Unrecognized bond type: 0",
+        "native": ""
+      }
+    ],
     "check3d_clean_warnings": [
-      "warn: Close contact O11\u2026H27: 1.82 \u00c5 (van der Waals overlap).",
-      "warn: Close contact O1\u2026H20: 1.82 \u00c5 (van der Waals overlap).",
-      "warn: Bond C11\u2013C12 is 1.87 \u00c5 (expected about 1.52).",
-      "warn: Bond C11\u2013C20 is 1.83 \u00c5 (expected about 1.52).",
-      "warn: Bond C12\u2013C17 is 1.86 \u00c5 (expected about 1.52).",
-      "warn: Bond C18\u2013C19 is 1.78 \u00c5 (expected about 1.52).",
-      "warn: Bond C19\u2013C20 is 1.56 \u00c5 (expected about 1.37).",
-      "warn: Angle C11\u2013C12\u2013C13 is 81\u00b0 (expected about 109.5\u00b0).",
-      "warn: Angle C13\u2013C12\u2013C17 is 72\u00b0 (expected about 109.5\u00b0).",
-      "warn: Angle O14\u2013C15\u2013C17 is 76\u00b0 (expected about 120\u00b0).",
-      "warn: Close contact C11\u2026O14: 1.99 \u00c5 (van der Waals overlap).",
-      "warn: Close contact O14\u2026C18: 2.06 \u00c5 (van der Waals overlap).",
-      "warn: Close contact C17\u2026H41: 1.95 \u00c5 (van der Waals overlap).",
-      "warn: Close contact O10\u2026H24: 1.75 \u00c5 (van der Waals overlap).",
-      "warn: Close contact O10\u2026H23: 1.76 \u00c5 (van der Waals overlap).",
-      "warn: Bond P2\u2013N7 is 1.54 \u00c5 (expected about 1.78).",
-      "warn: Bond N3\u2013P4 is 1.54 \u00c5 (expected about 1.78).",
-      "warn: Bond N5\u2013P6 is 1.54 \u00c5 (expected about 1.78).",
-      "warn: Close contact O9\u2026H28: 1.67 \u00c5 (van der Waals overlap).",
-      "warn: Close contact O8\u2026H23: 1.66 \u00c5 (van der Waals overlap).",
-      "warn: Close contact O11\u2026H22: 1.72 \u00c5 (van der Waals overlap).",
-      "warn: Close contact O5\u2026H28: 1.62 \u00c5 (van der Waals overlap).",
-      "warn: Angle C27\u2013C26\u2013C28 is 141\u00b0 (expected about 109.5\u00b0).",
-      "warn: Double-bonded atom S10 is 0.73 \u00c5 out of plane.",
-      "warn: Close contact O14\u2026H29: 1.58 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O10\u2026H24: 1.77 \u00c5 (van der Waals overlap).",
+      "warn: Close contact N6\u2026H17: 1.78 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O22\u2026H43: 1.76 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O23\u2026H72: 1.65 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O10\u2026H19: 1.82 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O10\u2026H23: 1.82 \u00c5 (van der Waals overlap).",
+      "warn: Angle C6\u2013N8\u2013C9 is 135\u00b0 (expected about 109.5\u00b0).",
+      "warn: Double-bonded atom S10 is 0.68 \u00c5 out of plane.",
       "warn: Bond S26\u2013O27 is 1.45 \u00c5 (expected about 1.71).",
-      "warn: Bond C2\u2013C3 is 1.65 \u00c5 (expected about 1.37).",
-      "warn: Bond C5\u2013C6 is 1.71 \u00c5 (expected about 1.52).",
-      "warn: Close contact C3\u2026C16: 1.95 \u00c5 (van der Waals overlap).",
-      "warn: Close contact C3\u2026C14: 2.02 \u00c5 (van der Waals overlap).",
-      "warn: Close contact C5\u2026C13: 2.10 \u00c5 (van der Waals overlap).",
-      "warn: Close contact C4\u2026C16: 2.12 \u00c5 (van der Waals overlap).",
-      "warn: Close contact C6\u2026C13: 2.19 \u00c5 (van der Waals overlap).",
-      "warn: Close contact C5\u2026C12: 2.19 \u00c5 (van der Waals overlap).",
-      "warn: Close contact C2\u2026C13: 2.24 \u00c5 (van der Waals overlap).",
-      "warn: Close contact C4\u2026C14: 2.26 \u00c5 (van der Waals overlap).",
-      "warn: 5 more close contacts not listed.",
-      "warn: Angle C15\u2013C21\u2013C23 is 142\u00b0 (expected about 109.5\u00b0).",
-      "warn: Angle C22\u2013C21\u2013C23 is 84\u00b0 (expected about 109.5\u00b0).",
-      "warn: Angle C22\u2013C21\u2013C30 is 138\u00b0 (expected about 109.5\u00b0).",
-      "warn: Angle C21\u2013C23\u2013C24 is 136\u00b0 (expected about 109.5\u00b0).",
-      "warn: Close contact O15\u2026H34: 1.71 \u00c5 (van der Waals overlap).",
-      "warn: Close contact O14\u2026H19: 1.77 \u00c5 (van der Waals overlap).",
-      "warn: Close contact O4\u2026H19: 1.81 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O9\u2026H39: 1.70 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O3\u2026H23: 1.81 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O15\u2026H34: 1.67 \u00c5 (van der Waals overlap).",
+      "warn: Close contact O14\u2026H19: 1.78 \u00c5 (van der Waals overlap).",
       "warn: Close contact N2\u2026H13: 1.82 \u00c5 (van der Waals overlap)."
     ],
-    "check3d_missed": [
+    "check3d_missed": [],
+    "check3d_clean_flagged": [
       {
-        "id": "2915",
-        "kind": "stretched",
-        "items": [
-          "warn: Angle Fe4\u2013O5\u2013C6 is 75\u00b0 (expected about 109.5\u00b0).",
-          "warn: Angle C2\u2013C6\u2013O5 is 148\u00b0 (expected about 120\u00b0).",
-          "warn: Angle O5\u2013C6\u2013O7 is 87\u00b0 (expected about 120\u00b0)."
+        "id": "1372",
+        "smiles": "CC(=O)O[CH]1CO[CH](O[CH]1[CH]2O[CH](OC[CH]2OC(C)=O)C3=C(C=CC=C3)[N+]([O-])=O)C4=C(C=CC=C4)[N+]([O-])=O",
+        "errors": [
+          "error: Close contact O29\u2026O37: 1.56 \u00c5 (van der Waals overlap)."
         ]
       }
     ],
-    "check3d_clean_flagged": [
+    "check3d_obabel_flagged": [
       {
         "id": "248",
         "smiles": "OP(O)(F)=O",
@@ -173,9 +215,9 @@
         "id": "4588",
         "smiles": "COC1=CC=C(C=C1OC)[CH]2[CH]3COC(=O)[CH]3CC4=C2C=C(OC)C(=C4)OC",
         "errors": [
-          "error: Bond C13\u2013O14 is 1.86 \u00c5 (expected about 1.42).",
-          "error: Bond C17\u2013C18 is 1.89 \u00c5 (expected about 1.52).",
-          "error: Angle C12\u2013C13\u2013O14 is only 64\u00b0."
+          "error: Bond C5\u2013C6 is 1.81 \u00c5 (expected about 1.37).",
+          "error: Bond C6\u2013C7 is 2.01 \u00c5 (expected about 1.52).",
+          "error: Bond C12\u2013C13 is 1.91 \u00c5 (expected about 1.52)."
         ]
       },
       {
@@ -193,6 +235,13 @@
         ]
       },
       {
+        "id": "4920",
+        "smiles": "C[CH](CCC(Br)=C(C)C)[CH]1CC[C]2(C)C3=C(CC[C]12C)[C]4(C)CC[CH](O)C(C)(C)[CH]4CC3",
+        "errors": [
+          "error: Angle C28\u2013C27\u2013C29 is 161\u00b0 (expected about 109.5\u00b0)."
+        ]
+      },
+      {
         "id": "419",
         "smiles": "OP(O)(=O)C1=CC(=CC=C1)[N+]([O-])=O",
         "errors": [
@@ -203,16 +252,9 @@
         "id": "3349",
         "smiles": "NC1=CC(=C(C=C1)C(O)=O)O.C2CCN(C2)CCN3C4=C(SC5=C3C=CC=C5)C=CC=C4",
         "errors": [
-          "error: Bond C3\u2013C4 is 2.05 \u00c5 (expected about 1.52).",
-          "error: Bond C4\u2013C5 is 1.77 \u00c5 (expected about 1.37).",
-          "error: Bond C6\u2013C7 is 1.72 \u00c5 (expected about 1.37)."
-        ]
-      },
-      {
-        "id": "1611",
-        "smiles": "CC(C)CCC[CH](C)[CH]1CC[C]2(C)C3=C(C(=O)C[C]12C)[C]4(C)CC[CH](O)C(C)(C)[CH]4CC3=O",
-        "errors": [
-          "error: Angle C28\u2013C27\u2013C29 is 155\u00b0 (expected about 109.5\u00b0)."
+          "error: Bond C3\u2013C4 is 2.01 \u00c5 (expected about 1.52).",
+          "error: Bond C4\u2013C5 is 1.78 \u00c5 (expected about 1.37).",
+          "error: Bond C6\u2013C7 is 1.73 \u00c5 (expected about 1.37)."
         ]
       }
     ],
@@ -228,6 +270,7 @@
   "environment": {
     "node": "v22.23.5",
     "rdkit": "2026.09.3",
+    "rdkit_app": "2026.09.3",
     "python": "3.13.18",
     "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
     "cpu": "x86_64",

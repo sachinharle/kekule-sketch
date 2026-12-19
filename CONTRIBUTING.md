@@ -10,7 +10,7 @@ Open an issue at https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose
 
 - what you did, what you expected, and what happened instead
 - the molecule involved, as SMILES or an attached Molfile, if it is about a structure
-- your OS, the app version (see the Changelog in the README) and, if relevant, your Open Babel version (`obabel -V`)
+- your OS and the app version (see the Changelog in the README)
 
 For wrong chemistry (a formula, mass, valence warning, SMILES or 3D check result), say what the correct answer is and where it comes from.
 
@@ -26,7 +26,7 @@ You need Node.js 22 or later.
     npm start      # run the app
     npm test       # run the tests
 
-To use the app with structure files in other formats, install Open Babel (see the README). The tests use a fake `obabel` script in `tests/`, so you do not need Open Babel to run them, and they also pass if you have it installed.
+File conversion and 3D come from RDKit, which is in the repository as WebAssembly (`src/vendor/rdkit/`), so there is nothing else to install.
 
 ## Where things are
 
@@ -35,30 +35,37 @@ To use the app with structure files in other formats, install Open Babel (see th
 | `src/chem.js` | Molecule model, valence rules, formula and mass, SMILES and Molfile I/O, 2D layout, hydrogens |
 | `src/chem3d.js` | The built-in 3D check |
 | `src/wedgeBonds.js` | Wedge and hashed bond rules, as pure functions |
-| `src/babel.js` | Finding and running the `obabel` program |
+| `src/rdkitCore.js` | File formats, Generate 3D, hydrogens in 3D and energies, through the bundled RDKit |
+| `src/rdkit.js`, `src/rdkitWorker.js` | Run `rdkitCore.js` in a worker thread for the app |
+| `src/vendor/rdkit/` | RDKit built as WebAssembly. Do not edit: rebuild it with `tools/rdkit-wasm/build.sh` |
+| `tools/rdkit-wasm/` | The RDKit build script and `kekule_rdkit.cpp`, the C++ that adds 3D, force fields and file formats to RDKit's JavaScript build |
+| `bench/` | The benchmark (`npm run bench`) |
 | `src/renderer.js`, `src/index.html` | The editor UI and canvas |
 | `src/main.js`, `src/preload.js` | Electron main process and preload bridge |
-| `test.js`, `test3d.js`, `testbabel.js`, `src/testwedge.js` | Tests, run by `npm test` |
+| `test.js`, `test3d.js`, `testrdkit.js`, `src/testwedge.js` | Tests, run by `npm test` |
 
 ## Rules for code
 
-**Write the chemistry yourself.** All chemistry code in this project is original and written from scratch, and it contains no code from any other editor or toolkit. Please keep it that way:
+**Write the chemistry yourself.** The app's own chemistry code (`src/chem.js`, `src/chem3d.js`, `src/wedgeBonds.js` and the editor) is original and written from scratch, with no code from any other editor or toolkit. Please keep it that way:
 
-- Do not copy or translate code from other chemistry software (RDKit, Open Babel, CDK, Indigo, Kekule.js, ChemDoodle, Ketcher and so on), whatever its license.
+- Do not copy or translate code from other chemistry software (RDKit, Open Babel, CDK, Indigo, Kekule.js, ChemDoodle, Ketcher and so on) into that code, whatever its license.
+- RDKit itself is used as a library, unchanged, from its official source. Kekule Sketch's additions to it live in `tools/rdkit-wasm/kekule_rdkit.cpp` and only call RDKit's own functions.
 - Published standards, papers and textbook rules (such as the Molfile format, SMILES rules or covalent radii) are fine to implement. Mention the source in a comment or in your pull request.
 - If you are not sure whether something counts, ask in the issue or pull request first.
 
-**Keep Open Babel a separate program.** The app runs `obabel` as its own process, so Open Babel's GPL license does not apply to this code. Do not bundle Open Babel, link to its libraries, or copy its code into the app.
+**Only permissive licences in the app.** Everything the app ships must allow free redistribution in an MIT-licensed app. RDKit and the libraries built into it are BSD, MIT, Boost or zlib licensed (see `src/vendor/rdkit/THIRD-PARTY-NOTICES.txt`). Do not add GPL code such as Open Babel.
+
+**Rebuild RDKit, don't edit it.** To change what the app gets from RDKit, edit `tools/rdkit-wasm/kekule_rdkit.cpp` or `build.sh`, run `tools/rdkit-wasm/build.sh`, and commit the new files in `src/vendor/rdkit/` with their `BUILD-INFO.txt`. The **RDKit WebAssembly** workflow rebuilds it on GitHub and checks the result matches what is committed.
 
 **Keep chemistry logic testable without Electron.** Put chemistry rules in plain functions in `src/` that run under Node with no browser or Electron objects, the way `src/wedgeBonds.js` does. Keep UI code in `src/renderer.js`.
 
-**No new runtime dependencies without discussion.** The app currently has none. Open an issue first if you think one is needed.
+**No new runtime dependencies without discussion.** Apart from the bundled RDKit, the app has none. Open an issue first if you think one is needed.
 
 Match the style of the file you are editing. There is no linter or formatter set up.
 
 ## Tests
 
-Run `npm test` before you open a pull request. It must pass with no Electron and no Open Babel installed.
+Run `npm test` before you open a pull request. It must pass without Electron installed.
 
 - Add or update a test for any chemistry change. The cases in `test.js` are a table of SMILES with the expected formula and mass, so adding a molecule there is often enough.
 - A test must fail with a non-zero exit code when a check fails. Use Node's built-in `assert`, as the existing tests do. A test that only prints results does not catch anything in CI.

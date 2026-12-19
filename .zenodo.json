@@ -1,13 +1,31 @@
 {
   "title": "Kekule Sketch",
   "upload_type": "software",
-  "description": "<p>Kekule Sketch is a desktop chemical structure editor built with Electron. You can draw molecules, read and write SMILES and Molfiles, draw wedge and hashed stereo bonds, see the formula and mass, and add hydrogens. With Open Babel installed it also converts file formats and generates and checks 3D structures. Its chemistry code is a clean-room implementation.</p><p>Installers for macOS, Windows and Linux are attached to each GitHub release. Benchmark results against RDKit are in bench/RESULTS.md.</p>",
+  "description": "<p>Kekule Sketch is a desktop chemical structure editor built with Electron. You can draw molecules, read and write SMILES and Molfiles, draw wedge and hashed stereo bonds, see the formula and mass, and add hydrogens. A built-in copy of RDKit (WebAssembly) converts file formats (Molfile V2000/V3000, SDF, SMILES, InChI, PDB, Mol2, XYZ, CML) and generates 3D structures (ETKDGv3 and MMFF94), which the app's own 3D check then reviews. Its own chemistry code is a clean-room implementation.</p><p>Installers for macOS, Windows and Linux are attached to each GitHub release. Benchmark results against native RDKit are in bench/RESULTS.md.</p>",
   "creators": [
-    { "name": "sachinharle" }
+    {
+      "name": "sachinharle"
+    }
   ],
   "license": "mit",
-  "keywords": ["chemistry", "cheminformatics", "molecule editor", "chemical structure", "structure editor", "SMILES", "Molfile", "stereochemistry", "Open Babel", "Electron"],
+  "keywords": [
+    "chemistry",
+    "cheminformatics",
+    "molecule editor",
+    "chemical structure",
+    "structure editor",
+    "SMILES",
+    "Molfile",
+    "stereochemistry",
+    "Electron",
+    "RDKit",
+    "3D structure"
+  ],
   "related_identifiers": [
-    { "identifier": "https://github.com/sachinmitwpu/kekule-sketch", "relation": "isSupplementTo", "scheme": "url" }
+    {
+      "identifier": "https://github.com/sachinmitwpu/kekule-sketch",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
   ]
 }

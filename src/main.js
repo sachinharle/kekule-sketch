@@ -1,11 +1,8 @@
 const { app, BrowserWindow, Menu, dialog, ipcMain } = require('electron');
 const fs = require('fs');
 const path = require('path');
-const babel = require('./babel');
-let win, babelInfo = null;
-const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
-const readSettings = () => { try { return JSON.parse(fs.readFileSync(settingsFile(), 'utf8')); } catch (e) { return {}; } };
-const writeSettings = (o) => { try { fs.writeFileSync(settingsFile(), JSON.stringify(o)); } catch (e) { /* ignore */ } };
+const rdkit = require('./rdkit');
+let win;
 
 function send(cmd) { if (win) win.webContents.send('menu', cmd); }
 
@@ -47,7 +44,7 @@ const template = [
 
 ipcMain.handle('open', async () => {
   const r = await dialog.showOpenDialog(win, { properties: ['openFile'], filters: [
-    { name: 'All files', extensions: ['*'] }, { name: 'Common structure files', extensions: ['mol', 'sdf', 'mol2', 'pdb', 'xyz', 'smi', 'cml', 'inchi'] }] });
+    { name: 'All files', extensions: ['*'] }, { name: 'Structure files', extensions: ['mol', 'sdf', 'sd', 'smi', 'smiles', 'pdb', 'ent', 'mol2', 'inchi'] }] });
   if (r.canceled || !r.filePaths[0]) return null;
   const name = path.basename(r.filePaths[0]);
   return { name, ext: path.extname(name).slice(1).toLowerCase(), text: fs.readFileSync(r.filePaths[0], 'utf8') };
@@ -63,23 +60,13 @@ ipcMain.handle('png', async (_e, dataUrl) => {
   fs.writeFileSync(r.filePath, Buffer.from(dataUrl.split(',')[1], 'base64')); return true;
 });
 
-ipcMain.handle('babel:status', async () => { babelInfo = await babel.locate(readSettings().babelPath); return babelInfo; });
-ipcMain.handle('babel:setpath', async () => {
-  const r = await dialog.showOpenDialog(win, { title: 'Select the obabel executable', properties: ['openFile'] });
-  if (r.canceled || !r.filePaths[0]) return babelInfo;
-  const info = await babel.locate(r.filePaths[0]);
-  if (info.found) { writeSettings(Object.assign(readSettings(), { babelPath: r.filePaths[0] })); babelInfo = info; }
-  return info;
-});
-ipcMain.handle('babel:formats', async () => (babelInfo && babelInfo.found ? babel.formats(babelInfo.path) : { read: [], write: [] }));
-ipcMain.handle('babel:convert', async (_e, req) => {
-  if (!babelInfo || !babelInfo.found) return { ok: false, error: 'Open Babel was not found. Install it from openbabel.org and use "Set path".' };
-  try { return await babel.convert(babelInfo.path, req); } catch (e) { return { ok: false, error: e.message }; }
-});
-ipcMain.handle('babel:energy', async (_e, text) => {
-  if (!babelInfo || !babelInfo.found) return null;
-  try { return await babel.energy(babelInfo.path, text); } catch (e) { return null; }
-});
+// RDKit (bundled, WebAssembly): file formats, 3D generation, hydrogens in 3D, force-field energy
+const safe = (f) => async (_e, ...a) => { try { return await f(...a); } catch (e) { return { ok: false, error: e.message }; } };
+ipcMain.handle('rdkit:status', safe(() => rdkit.status()));
+ipcMain.handle('rdkit:convert', safe((req) => rdkit.convert(req)));
+ipcMain.handle('rdkit:gen3d', safe((molblock, opts) => rdkit.gen3d(molblock, opts)));
+ipcMain.handle('rdkit:addhs3d', safe((molblock) => rdkit.addHs3d(molblock)));
+ipcMain.handle('rdkit:energy', safe((molblock) => rdkit.energy(molblock)));
 
 app.whenReady().then(() => {
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));

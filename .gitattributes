@@ -1,0 +1,2 @@
+*.wasm binary
+src/vendor/rdkit/RDKit_minimal.js -diff linguist-generated

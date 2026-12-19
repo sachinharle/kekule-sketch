@@ -59,7 +59,7 @@
     <span class="sep"></span>
     <button class="btn" data-cmd="addh" title="Add explicit hydrogens">Add H</button><button class="btn" data-cmd="removeh" title="Remove hydrogens">Remove H</button>
     <span class="sep"></span>
-    <button class="btn" data-cmd="gen3d" title="Convert the 2D drawing to a 3D structure (Open Babel)">Generate 3D</button><button class="btn" data-cmd="check3d" title="Check bond lengths, angles, planarity and contacts">Check 3D</button>
+    <button class="btn" data-cmd="gen3d" title="Convert the 2D drawing to a 3D structure (RDKit)">Generate 3D</button><button class="btn" data-cmd="check3d" title="Check bond lengths, angles, planarity and contacts">Check 3D</button>
     <span class="sep" style="margin-left:auto"></span>
     <div class="seg" role="group" aria-label="View"><button class="btn" id="mode2d" aria-pressed="true">2D</button><button class="btn" id="mode3d" aria-pressed="false">3D</button></div>
   </div>
@@ -71,12 +71,11 @@
     <section><div class="row"><span>Molecular weight</span><span id="mw">-</span></div><div class="row"><span>Atoms / bonds</span><span id="counts">-</span></div><div class="row"><span>Net charge</span><span id="charge">-</span></div></section>
     <section><h2>SMILES</h2><input type="text" id="smiles" spellcheck="false" placeholder="Type or paste a SMILES string">
       <div class="inline"><button class="btn solid" id="loadSmiles">Load</button><button class="btn line" id="copySmiles">Copy</button></div><div id="err" role="alert"></div></section>
-    <section><h2>Open Babel</h2><div id="babelStatus" class="note">Looking for Open Babel...</div>
-      <div class="inline"><button class="btn line" id="babelPath">Set path</button><button class="btn line" id="babelRetry">Check again</button></div>
+    <section><h2>File formats and 3D</h2><div id="rdkStatus" class="note">Starting RDKit...</div>
       <label for="fmt" class="note" style="margin-top:10px">Export format</label><select id="fmt"></select>
       <div class="inline"><button class="btn solid" id="exportBtn">Export</button></div>
       <label class="chk"><input type="checkbox" id="minimize" checked> Minimize with MMFF94 after generating 3D</label>
-      <div id="babelMsg" class="note" role="status"></div></section>
+      <div id="rdkMsg" class="note" role="status"></div></section>
     <section><h2>3D structure check</h2><div id="checkSummary" class="note">Generate a 3D structure, then run the check.</div><div id="checks"></div></section>
     <section><h2>Molfile</h2><textarea id="molfile" rows="9" spellcheck="false"></textarea>
       <div class="inline"><button class="btn solid" id="loadMol">Load</button><button class="btn line" id="copyMol">Copy</button></div></section>

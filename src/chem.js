@@ -225,6 +225,7 @@
   function parseMolfile(text) {
     const lines = text.replace(/\r/g, '').split('\n');
     if (lines.length < 4) throw new Error('Not a Molfile');
+    if (/V3000/.test(lines[3])) throw new Error('V3000 Molfile: the built-in reader handles V2000 only');
     const na = parseInt(lines[3].substr(0, 3), 10), nb = parseInt(lines[3].substr(3, 3), 10);
     if (!(na >= 0) || !(nb >= 0)) throw new Error('Bad counts line');
     const mol = newMol();
