@@ -43,7 +43,7 @@ Download the file for your computer from the [latest release](https://github.com
 
 The installers are not signed with a paid developer certificate, so your computer warns you the first time:
 
-- **macOS:** open the `.dmg` and drag Kekule Sketch to Applications. The first time you open it, macOS says it cannot verify the developer. Click **Done**, go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. Version 1.0.2 and earlier may instead say the app "is damaged"; see the [FAQ](#faq).
+- **macOS:** open the `.dmg` and drag Kekule Sketch to Applications. The first time you open it, macOS says *"Apple could not verify "Kekule Sketch" is free of malware"*. Click **Done** (not Move to Trash), go to **System Settings → Privacy & Security**, scroll down to *"Kekule Sketch" was blocked* and click **Open Anyway**, then enter your password and click **Open Anyway** again. You only do this once. Version 1.0.2 and earlier may instead say the app "is damaged"; see the [FAQ](#faq).
 - **Windows:** run the installer. If you see "Windows protected your PC", click **More info**, then **Run anyway**.
 - **Linux:** make the AppImage executable and run it: `chmod +x Kekule.Sketch-*.AppImage`, then `./Kekule.Sketch-*.AppImage`.
 
@@ -158,8 +158,8 @@ Aromatic rings are stored in Kekule form. Layout of large fused or bridged syste
 
 ## FAQ
 
-**macOS says it cannot verify the developer of Kekule Sketch.**
-The app is not signed with a paid Apple developer certificate. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
+**macOS says "Apple could not verify "Kekule Sketch" is free of malware that may harm your Mac or compromise your privacy".**
+The app is not notarized by Apple, which needs a paid Apple developer account. Click **Done** (not Move to Trash). Then go to **System Settings → Privacy & Security**, scroll down to *"Kekule Sketch" was blocked to protect your Mac*, click **Open Anyway**, enter your password and click **Open Anyway** again. You only need to do this once. On recent macOS versions, right-click → Open no longer works for this. You can also run the `xattr` command in the next answer instead.
 
 **macOS says "Kekule Sketch is damaged and can't be opened".**
 Versions 1.0.2 and earlier were not signed at all, which macOS reports this way. Download the latest version, or move the app to Applications and run this in Terminal, then open it again:
