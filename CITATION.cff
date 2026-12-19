@@ -13,6 +13,14 @@ authors:
   - alias: sachinharle
     website: "https://github.com/sachinharle"
 version: 1.0.5
+doi: 10.5281/zenodo.25416168
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25416167
+    description: "All versions of Kekule Sketch"
+  - type: doi
+    value: 10.5281/zenodo.25416168
+    description: "Kekule Sketch 1.0.5"
 date-released: 2026-12-19
 license: MIT
 repository-code: "https://github.com/sachinharle/kekule-sketch"

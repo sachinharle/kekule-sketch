@@ -4,6 +4,7 @@
 [![Latest release](https://img.shields.io/github/v/release/sachinharle/kekule-sketch)](https://github.com/sachinharle/kekule-sketch/releases/latest)
 [![Release date](https://img.shields.io/github/release-date/sachinharle/kekule-sketch)](https://github.com/sachinharle/kekule-sketch/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/sachinharle/kekule-sketch/total)](https://github.com/sachinharle/kekule-sketch/releases)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25416167.svg)](https://doi.org/10.5281/zenodo.25416167)
 [![License: MIT](https://img.shields.io/github/license/sachinharle/kekule-sketch)](LICENSE)
 [![Electron](https://img.shields.io/github/package-json/dependency-version/sachinharle/kekule-sketch/dev/electron?logo=electron&label=electron)](https://www.electronjs.org/)
 [![Platforms: macOS (Apple silicon, Intel), Windows, Linux](https://img.shields.io/badge/platform-macOS%20%28Apple%20silicon%20%26%20Intel%29%20%7C%20Windows%20%7C%20Linux-blue)](#install)
@@ -264,6 +265,13 @@ Bug reports, chemistry corrections and pull requests are welcome. See [CONTRIBUT
 
 ## Citing
 If you use Kekule Sketch in research, please cite it. GitHub's **Cite this repository** button (on the right of the repository page) gives APA and BibTeX from [CITATION.cff](CITATION.cff).
+
+Kekule Sketch is archived on Zenodo:
+
+- All versions (always resolves to the latest): [10.5281/zenodo.25416167](https://doi.org/10.5281/zenodo.25416167)
+- Version 1.0.5: [10.5281/zenodo.25416168](https://doi.org/10.5281/zenodo.25416168)
+
+Cite the version you used where you can. Example: sachinharle (2026). *Kekule Sketch* (Version 1.0.5) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25416168
 
 ## License
 MIT, see [LICENSE](LICENSE). The app includes RDKit (BSD 3-Clause) and the libraries built into it (InChI, RingDecomposerLib, Boost, zlib, Emscripten), each under its own permissive licence: see `src/vendor/rdkit/THIRD-PARTY-NOTICES.txt`.
