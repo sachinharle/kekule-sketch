@@ -40,6 +40,8 @@ With Open Babel you get:
   centres, missing hydrogens, and close non-bonded contacts. Click a finding to highlight the atoms in the 3D view.
   Open Babel does not do this check; it is this app's own code and uses rule-of-thumb thresholds, not a force-field validation.
 
+![The 3D view showing ibuprofen generated with Open Babel, with the 3D check passed and its MMFF94 energy](docs/screenshot-3d.png)
+
 ## Features
 - Canvas: single/double/triple bonds, wedge and hashed stereo bonds, atoms (C N O S P F Cl Br I H), rings (3-7, benzene), charges, eraser, move, pan, zoom
 - Live formula, molecular weight, net charge, valence warnings (red circle)
