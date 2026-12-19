@@ -13,7 +13,7 @@
 A desktop chemical structure editor built with Electron. All chemistry code (valence rules, formula/mass,
 SMILES and Molfile I/O, 2D layout) is original and written from scratch. It contains no code from any other editor.
 
-![Kekule Sketch showing aspirin, with its formula, molecular weight, SMILES and the Open Babel panel](docs/screenshot.png)
+![Kekule Sketch showing ibuprofen with a wedge bond at its stereocentre, with the formula, molecular weight, SMILES and the Open Babel panel](docs/screenshot.png)
 
 ## Run
     npm install
