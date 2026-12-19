@@ -70,7 +70,7 @@ Aromatic rings are stored in Kekule form. Layout of large fused or bridged syste
 - **1.0.0**: first release. Structure editor with Open Babel integration, hydrogens, 2D to 3D and 3D check
 
 ## Contributing
-Bug reports, chemistry corrections and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports, chemistry corrections and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 MIT, see [LICENSE](LICENSE). Open Babel, if you install it, is a separate program under the GPL.

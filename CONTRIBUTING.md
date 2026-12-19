@@ -2,6 +2,8 @@
 
 Thanks for your interest in improving Kekule Sketch. Bug reports, chemistry corrections, tests and code are all welcome.
 
+Everyone taking part in this project is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Reporting bugs and asking for features
 
 Open an issue at https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose and pick a form: **Bug report**, **Wrong chemistry result** or **Feature request**. For a bug, please include:
