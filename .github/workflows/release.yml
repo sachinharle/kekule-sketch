@@ -61,13 +61,36 @@ jobs:
           cache: npm
       - run: npm ci
 
-      # No paid signing certificates are set up. macOS builds are ad-hoc signed
-      # (package.json: mac.identity "-"); Windows and Linux builds are unsigned.
-      # --publish never: this workflow uploads the files itself.
+      # macOS signing is chosen in electron-builder.config.js:
+      #   - with the MAC_CERT_* secrets: Developer ID signing, and notarization when the
+      #     APPLE_* secrets are set too (see CONTRIBUTING.md, "Signing and notarizing")
+      #   - without them: ad-hoc signing
+      # Windows and Linux builds are unsigned. --publish never: this workflow uploads the files.
       - name: Build installers
-        run: npx electron-builder ${{ matrix.args }} --publish never
+        shell: bash
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          MAC_CERT_P12_BASE64: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          mode=none
+          if [ "$RUNNER_OS" = macOS ]; then
+            mode=adhoc
+            if [ -n "$MAC_CERT_P12_BASE64" ]; then
+              export CSC_LINK="$MAC_CERT_P12_BASE64" CSC_KEY_PASSWORD="$MAC_CERT_PASSWORD"
+              mode=developer-id
+              if [ -n "$APPLE_ID" ] && [ -n "$APPLE_APP_SPECIFIC_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
+                mode=notarized
+              else
+                echo "::warning::MAC_CERT_P12_BASE64 is set but the APPLE_* secrets are not, so the apps are signed but not notarized."
+              fi
+            fi
+            echo "macOS signing: $mode"
+          fi
+          echo "MAC_SIGNING=$mode" >> "$GITHUB_ENV"
+          npx electron-builder --config electron-builder.config.js ${{ matrix.args }} --publish never
 
       - name: Check the macOS apps are signed
         if: runner.os == 'macOS'
@@ -78,8 +101,13 @@ jobs:
           for app in "${apps[@]}"; do
             echo "== $app"
             codesign --verify --deep --strict --verbose=2 "$app"
-            codesign -dv "$app" 2>&1 | grep -E 'Signature|Identifier|Format'
+            codesign -dv "$app" 2>&1 | grep -E 'Signature|Identifier|Format|Authority|TeamIdentifier|flags'
             lipo -archs "$app/Contents/MacOS/Kekule Sketch"
+            if [ "$MAC_SIGNING" = notarized ]; then
+              # Gatekeeper must accept the app as notarized, and the ticket must be stapled
+              spctl --assess --type execute --verbose=4 "$app"
+              xcrun stapler validate "$app"
+            fi
           done
 
       - uses: actions/upload-artifact@v4
