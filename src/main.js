@@ -13,6 +13,8 @@ function createWindow() {
   win = new BrowserWindow({
     width: 1200, height: 780, minWidth: 860, minHeight: 540, title: 'Kekule Sketch',
     backgroundColor: '#eef2f4',
+    // macOS and Windows take the icon from the built app; Linux needs it set on the window
+    ...(process.platform === 'linux' ? { icon: path.join(__dirname, 'icon.png') } : {}),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
   win.loadFile(path.join(__dirname, 'index.html'));
