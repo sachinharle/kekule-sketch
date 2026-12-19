@@ -5,6 +5,7 @@
 [![Release date](https://img.shields.io/github/release-date/sachinharle/kekule-sketch)](https://github.com/sachinharle/kekule-sketch/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/sachinharle/kekule-sketch/total)](https://github.com/sachinharle/kekule-sketch/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25416167.svg)](https://doi.org/10.5281/zenodo.25416167)
+[![ORCID: Sachin Harle](https://img.shields.io/badge/ORCID-0000--0001--5572--4047-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5572-4047)
 [![License: MIT](https://img.shields.io/github/license/sachinharle/kekule-sketch)](LICENSE)
 [![Electron](https://img.shields.io/github/package-json/dependency-version/sachinharle/kekule-sketch/dev/electron?logo=electron&label=electron)](https://www.electronjs.org/)
 [![Platforms: macOS (Apple silicon, Intel), Windows, Linux](https://img.shields.io/badge/platform-macOS%20%28Apple%20silicon%20%26%20Intel%29%20%7C%20Windows%20%7C%20Linux-blue)](#install)
