@@ -234,6 +234,8 @@ No. Kekule Sketch is a separate project, and all of its chemistry code is writte
 Open an [issue](https://github.com/sachinharle/kekule-sketch/issues/new/choose). For security problems, see [SECURITY.md](SECURITY.md) instead.
 
 ## Changelog
+- **1.0.6** (not yet released)
+  - Linux: the running app is grouped under Kekule Sketch's own icon in the taskbar and dock (the app now sets its desktop file name)
 - **1.0.5** (December 2026)
   - The repository moved to [sachinharle/kekule-sketch](https://github.com/sachinharle/kekule-sketch); old links redirect
   - Each release now gets a DOI from Zenodo
