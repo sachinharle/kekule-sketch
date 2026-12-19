@@ -61,19 +61,33 @@ jobs:
           cache: npm
       - run: npm ci
 
-      # No signing certificates are set up, so builds are unsigned.
+      # No paid signing certificates are set up. macOS builds are ad-hoc signed
+      # (package.json: mac.identity "-"); Windows and Linux builds are unsigned.
       # --publish never: this workflow uploads the files itself.
       - name: Build installers
         run: npx electron-builder ${{ matrix.args }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
 
+      - name: Check the macOS apps are signed
+        if: runner.os == 'macOS'
+        run: |
+          shopt -s nullglob
+          apps=(dist/mac*/*.app)
+          [ ${#apps[@]} -gt 0 ] || { echo "::error::No .app found in dist"; exit 1; }
+          for app in "${apps[@]}"; do
+            echo "== $app"
+            codesign --verify --deep --strict --verbose=2 "$app"
+            codesign -dv "$app" 2>&1 | grep -E 'Signature|Identifier|Format'
+            lipo -archs "$app/Contents/MacOS/Kekule Sketch"
+          done
+
       - uses: actions/upload-artifact@v4
         with:
           name: installers-${{ matrix.name }}
           path: |
             dist/*.dmg
-            dist/*-mac.zip
+            dist/*.zip
             dist/*.exe
             dist/*.AppImage
           if-no-files-found: error
