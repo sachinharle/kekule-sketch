@@ -14,6 +14,8 @@ Open an issue at https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose
 
 For wrong chemistry (a formula, mass, valence warning, SMILES or 3D check result), say what the correct answer is and where it comes from.
 
+Please do not report security problems in a public issue. See [SECURITY.md](SECURITY.md) for how to report them privately.
+
 ## Setting up
 
 You need Node.js 22 or later.
