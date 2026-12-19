@@ -271,7 +271,7 @@ Kekule Sketch is archived on Zenodo:
 - All versions (always resolves to the latest): [10.5281/zenodo.25416167](https://doi.org/10.5281/zenodo.25416167)
 - Version 1.0.5: [10.5281/zenodo.25416168](https://doi.org/10.5281/zenodo.25416168)
 
-Cite the version you used where you can. Example: sachinharle (2026). *Kekule Sketch* (Version 1.0.5) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25416168
+Cite the version you used where you can. Example: Harle, S. (2026). *Kekule Sketch* (Version 1.0.5) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25416168
 
 ## License
 MIT, see [LICENSE](LICENSE). The app includes RDKit (BSD 3-Clause) and the libraries built into it (InChI, RingDecomposerLib, Boost, zlib, Emscripten), each under its own permissive licence: see `src/vendor/rdkit/THIRD-PARTY-NOTICES.txt`.
