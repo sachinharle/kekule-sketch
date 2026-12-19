@@ -205,10 +205,10 @@ No. Kekule Sketch is a separate project, and all of its chemistry code is writte
 Open an [issue](https://github.com/sachinmitwpu/kekule-sketch/issues/new/choose). For security problems, see [SECURITY.md](SECURITY.md) instead.
 
 ## Changelog
-- **1.0.3** (unreleased)
+- **1.0.3** (December 2026)
   - macOS apps are ad-hoc signed, so macOS no longer reports them as damaged; it asks you to confirm the first launch instead
   - Builds for Intel Macs (`x64`), alongside Apple silicon (`arm64`)
-  - Install instructions for the app and for Open Babel in the README
+  - README: install steps for the app and for Open Babel, a full keyboard shortcuts list, an FAQ and screenshots
 - **1.0.2** (December 2026)
   - Molfile/SDF import no longer trims the text before parsing, so a blank title line no longer shifts the counts line
   - 3D check: angles of 50-70° inside 3- and 4-membered rings are no longer flagged as errors
