@@ -72,6 +72,16 @@ Run `npm test` before you open a pull request. It must pass with no Electron and
 4. For a change users will notice, add a line under a new version at the top of the **Changelog** section in `README.md`. If the change affects a documented feature, shortcut or limit, update that section of the README too.
 5. Make sure `npm test` passes.
 
+## Making a release (maintainers)
+
+1. Update `version` in `package.json` (and `package-lock.json`, for example with `npm version 1.0.2 --no-git-tag-version`).
+2. Add the new version to the **Changelog** in `README.md`. That entry becomes the release notes.
+3. Commit to `main`, then tag and push: `git tag v1.0.2 && git push origin v1.0.2`.
+4. The **Release** workflow runs the tests, builds the macOS, Windows and Linux installers, and attaches them to a **draft** release.
+5. Check the draft on the releases page and publish it.
+
+The tag must match the `package.json` version, or the workflow stops before building. The installers are not code-signed.
+
 ## License
 
 Kekule Sketch is under the MIT License. By contributing, you agree that your contribution is licensed under the same terms (see [LICENSE](LICENSE)).
