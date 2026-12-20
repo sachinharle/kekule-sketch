@@ -43,6 +43,7 @@ File conversion and 3D come from RDKit, which is in the repository as WebAssembl
 | `src/renderer.js`, `src/index.html` | The editor UI and canvas |
 | `src/main.js`, `src/preload.js` | Electron main process and preload bridge |
 | `test.js`, `test3d.js`, `testrdkit.js`, `src/testwedge.js` | Tests, run by `npm test` |
+| `testui.js` | Interface tests, run by `npm run test:ui`: they start the app in Electron and use it with the mouse and keyboard |
 
 ## Rules for code
 
@@ -69,7 +70,8 @@ Run `npm test` before you open a pull request. It must pass without Electron ins
 
 - Add or update a test for any chemistry change. The cases in `test.js` are a table of SMILES with the expected formula and mass, so adding a molecule there is often enough.
 - A test must fail with a non-zero exit code when a check fails. Use Node's built-in `assert`, as the existing tests do. A test that only prints results does not catch anything in CI.
-- GitHub Actions runs `npm test` on Node 22 and 24 for every pull request. A pull request needs a green run before it is merged.
+- For a change to the editor (`src/renderer.js`, `src/index.html`, `src/main.js`, `src/preload.js`), also run `npm run test:ui` and add a test to `testui.js` for what you changed. These tests need `npm install` (for Electron and Playwright) and a display; on Linux without one, run `xvfb-run -a npm run test:ui`. They draw on the canvas, press keys and click buttons, then check the formula, SMILES, Molfile and saved files. File dialogs are replaced with fixed paths, so the tests never wait for a person.
+- GitHub Actions runs `npm test` on Node 22 and 24, and the interface tests on Linux, for every pull request. A pull request needs a green run before it is merged.
 
 ## Pull requests
 

@@ -75,6 +75,7 @@ those of the libraries built into it are in `src/vendor/rdkit/`.
     npm install
     npm start          # launch the app
     npm test           # core, 3D check, RDKit and wedge/hash bond tests (no Electron needed)
+    npm run test:ui    # interface tests: drives the real app (Linux without a display: xvfb-run -a npm run test:ui)
     npm run dist       # build an installer for your OS (electron-builder)
 
 ## Hydrogens, 3D and checking

@@ -28,3 +28,25 @@ jobs:
       # so no npm install is needed (it would only download Electron).
       - name: Run tests
         run: npm test
+
+  ui:
+    name: Interface tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Installs Electron and Playwright. Playwright drives the app through Electron,
+      # so it does not need a browser of its own.
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+      # The runner has no screen: xvfb-run gives the app a virtual one.
+      - name: Run interface tests
+        run: xvfb-run -a npm run test:ui
