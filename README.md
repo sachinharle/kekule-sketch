@@ -6,6 +6,7 @@
 [![Downloads](https://img.shields.io/github/downloads/sachinharle/kekule-sketch/total)](https://github.com/sachinharle/kekule-sketch/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25416167.svg)](https://doi.org/10.5281/zenodo.25416167)
 [![ORCID: Sachin Harle](https://img.shields.io/badge/ORCID-0000--0001--5572--4047-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-5572-4047)
+[![Website: sachinharle.github.io](https://img.shields.io/badge/website-sachinharle.github.io-0b7a72)](https://sachinharle.github.io)
 [![License: MIT](https://img.shields.io/github/license/sachinharle/kekule-sketch)](LICENSE)
 [![Electron](https://img.shields.io/github/package-json/dependency-version/sachinharle/kekule-sketch/dev/electron?logo=electron&label=electron)](https://www.electronjs.org/)
 [![Platforms: macOS (Apple silicon, Intel), Windows, Linux](https://img.shields.io/badge/platform-macOS%20%28Apple%20silicon%20%26%20Intel%29%20%7C%20Windows%20%7C%20Linux-blue)](#install)
@@ -280,6 +281,9 @@ Kekule Sketch is archived on Zenodo:
 - Version 1.0.5: [10.5281/zenodo.25416168](https://doi.org/10.5281/zenodo.25416168)
 
 Cite the version you used where you can. Example: Harle, S. (2026). *Kekule Sketch* (Version 1.0.6) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25434262
+
+## Author
+Kekule Sketch is written by [Sachin Harle](https://sachinharle.github.io) (MIT World Peace University, Pune; ORCID [0000-0001-5572-4047](https://orcid.org/0000-0001-5572-4047)). More of my software, publications and contact details are on my website, [sachinharle.github.io](https://sachinharle.github.io).
 
 ## License
 MIT, see [LICENSE](LICENSE). The app includes RDKit (BSD 3-Clause) and the libraries built into it (InChI, RingDecomposerLib, Boost, zlib, Emscripten), each under its own permissive licence: see `src/vendor/rdkit/THIRD-PARTY-NOTICES.txt`.
