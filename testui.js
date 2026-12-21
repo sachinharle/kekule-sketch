@@ -167,11 +167,11 @@ const BOND = 40.5;
     assert.ok(await page.isDisabled('#redo'), 'Redo is disabled at the latest edit');
   });
 
-  await test('Ctrl+Z on the canvas undoes the last edit', async () => {
+  await test('Ctrl+Z (Cmd+Z on macOS) on the canvas undoes the last edit', async () => {
     await reset();
     await click(300, 300); await drag(300, 300, 360, 300);
     await page.locator('#cv').focus().catch(() => {});
-    await page.keyboard.press('Control+z');
+    await page.keyboard.press('ControlOrMeta+z');
     assert.strictEqual(await formula(), 'CH4');
   });
 
