@@ -30,9 +30,23 @@ jobs:
         run: npm test
 
   ui:
-    name: Interface tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # The Linux job keeps the name "Interface tests": the main branch ruleset requires it.
+    name: Interface tests${{ matrix.suffix }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            suffix: ''
+            run: xvfb-run -a npm run test:ui
+          - os: macos-latest
+            suffix: ' (macOS)'
+            run: npm run test:ui
+          - os: windows-latest
+            suffix: ' (Windows)'
+            run: npm run test:ui
     steps:
       - uses: actions/checkout@v7
 
@@ -47,6 +61,7 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
 
-      # The runner has no screen: xvfb-run gives the app a virtual one.
+      # Linux runners have no screen, so xvfb-run gives the app a virtual one.
+      # macOS and Windows runners have a desktop session.
       - name: Run interface tests
-        run: xvfb-run -a npm run test:ui
+        run: ${{ matrix.run }}
