@@ -277,10 +277,11 @@ If you use Kekule Sketch in research, please cite it. GitHub's **Cite this repos
 Kekule Sketch is archived on Zenodo:
 
 - All versions (always resolves to the latest): [10.5281/zenodo.25416167](https://doi.org/10.5281/zenodo.25416167)
+- Version 1.0.7: [10.5281/zenodo.25476740](https://doi.org/10.5281/zenodo.25476740)
 - Version 1.0.6: [10.5281/zenodo.25434262](https://doi.org/10.5281/zenodo.25434262)
 - Version 1.0.5: [10.5281/zenodo.25416168](https://doi.org/10.5281/zenodo.25416168)
 
-Cite the version you used where you can. Example: Harle, S. (2026). *Kekule Sketch* (Version 1.0.6) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25434262
+Cite the version you used where you can. Example: Harle, S. (2026). *Kekule Sketch* (Version 1.0.7) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25476740
 
 ## Author
 Kekule Sketch is written by [Sachin Harle](https://sachinharle.github.io) (MIT World Peace University, Pune; ORCID [0000-0001-5572-4047](https://orcid.org/0000-0001-5572-4047)). More of my software, publications and contact details are on my website, [sachinharle.github.io](https://sachinharle.github.io).

@@ -16,19 +16,22 @@ authors:
     affiliation: "MIT World Peace University"
     alias: sachinharle
     website: "https://sachinharle.github.io"
-version: 1.0.6
-doi: 10.5281/zenodo.25434262
+version: 1.0.7
+doi: 10.5281/zenodo.25476740
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25416167
     description: "All versions of Kekule Sketch"
+  - type: doi
+    value: 10.5281/zenodo.25476740
+    description: "Kekule Sketch 1.0.7"
   - type: doi
     value: 10.5281/zenodo.25434262
     description: "Kekule Sketch 1.0.6"
   - type: doi
     value: 10.5281/zenodo.25416168
     description: "Kekule Sketch 1.0.5"
-date-released: 2026-12-20
+date-released: 2026-12-21
 license: MIT
 repository-code: "https://github.com/sachinharle/kekule-sketch"
 url: "https://github.com/sachinharle/kekule-sketch"
