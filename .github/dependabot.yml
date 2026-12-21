@@ -1,11 +1,14 @@
 version: 2
+# Both checks run on Mondays at 06:00 India time (00:30 UTC).
 updates:
-  # npm: electron and electron-builder (devDependencies) and the lockfile
+  # npm: electron, electron-builder and playwright (devDependencies) and the lockfile
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
       day: monday
+      time: "06:00"
+      timezone: "Asia/Kolkata"
     open-pull-requests-limit: 5
     groups:
       # Minor and patch updates arrive as one pull request; major updates
@@ -21,6 +24,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+      time: "06:00"
+      timezone: "Asia/Kolkata"
     groups:
       github-actions:
         patterns: ["*"]
