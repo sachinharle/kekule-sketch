@@ -86,15 +86,15 @@ Run `npm test` before you open a pull request. It must pass without Electron ins
 1. Update `version` in `package.json` (and `package-lock.json`, for example with `npm version 1.0.2 --no-git-tag-version`).
 2. Add the new version to the **Changelog** in `README.md`. That entry becomes the release notes.
 3. Commit to `main`, then tag and push: `git tag v1.0.2 && git push origin v1.0.2`.
-4. The **Release** workflow runs the tests, builds the macOS, Windows and Linux installers, and attaches them to a **draft** release.
-5. When the workflow has finished, go to the releases page, find the card marked **Draft** and click its pencil (edit) icon. Check the notes and the attached files, make sure **Set as the latest release** is ticked, and click **Publish release**.
-   - Publish **that draft**. Do not use **Draft a new release** or the tag's page: they create a second release for the same tag, with no installers attached.
-   - Publish once. Zenodo archives every published release and gives it a new DOI, so publishing a second release for the same tag makes a duplicate Zenodo record, which only Zenodo support can delete. Editing a release that is already published does not make a new record.
-6. Once Zenodo has archived the release (usually within minutes), find the new version's DOI on the Zenodo record. Then, in a follow-up commit to `main`, update the `doi`, the version's `identifiers` entry, `version` and `date-released` in `CITATION.cff`, and the version DOI and example citation under **Citing** in `README.md`.
+4. The **Release** workflow runs the tests, builds the macOS, Windows and Linux installers, and publishes the release with all of them attached, marked as the latest release. There is nothing to publish by hand.
+   - Nothing is published if a test or a build fails. Fix the problem on `main`, then move the tag to the fixed commit (`git tag -f v1.0.2 && git push -f origin v1.0.2`) and the workflow runs again.
+   - The release notes are this version's **Changelog** entry plus a **Cite** section with the DOI for all versions. Check them on the release page; editing a published release is safe.
+5. Do not create a release for the tag yourself (**Draft a new release**, or the tag's page). The workflow publishes exactly one release per tag. Zenodo archives every published release and gives it a new DOI, so a second release for the same tag makes a duplicate Zenodo record, which only Zenodo support can delete.
+6. Once Zenodo has archived the release (usually within minutes), find the new version's DOI on the Zenodo record. Then, in a follow-up commit to `main`, update the `doi`, the version's `identifiers` entry, `version` and `date-released` in `CITATION.cff`, and the version DOI and example citation under **Citing** in `README.md`. You can also replace the release notes' **Cite** section with the new version's DOI and citation.
 
 If a release goes wrong:
 
-- **The published release has no installers.** Re-run the tag's **Release** workflow run (Actions → Release → the run for the tag → **Re-run all jobs**). It builds the installers again and attaches them to the release that is already published. Then delete any leftover draft for that tag.
+- **A release has missing or broken installers.** Re-run the tag's **Release** workflow run (Actions → Release → the run for the tag → **Re-run all jobs**). If the tag already has a release, the workflow only replaces its files: it does not publish it again, so Zenodo makes no new record.
 - **Pasted release notes lost their formatting.** Paste the Markdown source, not text copied from a rendered page: section headings start with `## `, list items with `- `, and the download table uses `|`.
 
 The tag must match the `package.json` version, or the workflow stops before building. The macOS apps are ad-hoc signed, which is free, so macOS asks users to confirm the first launch once; the Windows and Linux installers are not signed. There is no paid Apple or Windows signing.
