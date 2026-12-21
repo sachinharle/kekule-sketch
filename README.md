@@ -235,6 +235,8 @@ No. Kekule Sketch is a separate project, and all of its chemistry code is writte
 Open an [issue](https://github.com/sachinharle/kekule-sketch/issues/new/choose). For security problems, see [SECURITY.md](SECURITY.md) instead.
 
 ## Changelog
+- **1.0.7** (December 2026)
+  - Electron updated to 45.8.2, with Chromium 156.0.8078.159 and its security fixes
 - **1.0.6** (December 2026)
   - Linux: the running app is grouped under Kekule Sketch's own icon in the taskbar and dock (the app now sets its desktop file name)
   - The tools that build the installers are updated to fix security advisories (`tar`, `minimatch`, `semver`); the app itself is unchanged
